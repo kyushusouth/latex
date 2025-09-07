@@ -1,0 +1,1121 @@
+\documentclass[12pt]{jarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[top=30truemm, bottom=30truemm, left=20truemm, right=20truemm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+\usepackage{bm}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx]{color}
+\usepackage[subrefformat=parens]{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tocloft}
+\usepackage{enumerate}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsthm}
+\usepackage{physics}
+\usepackage{mathrsfs}
+
+\numberwithin{equation}{section}    % 数式番号にセクション番号をつける
+\numberwithin{figure}{section}      % 図番号にセクション
+\numberwithin{table}{section}      % 図番号にセクション
+
+% \renewcommand{\figurename}{Fig.}    % 図 -> Fig.
+% \renewcommand{\tablename}{Table }   % 表 -> Table
+
+\renewcommand{\baselinestretch}{1.1}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+
+\newlength{\figcaptionskip}
+\setlength{\figcaptionskip}{5pt} % 図のキャプション間隔
+\newlength{\tabcaptionskip}
+\setlength{\tabcaptionskip}{-5pt} % 表のキャプション間隔
+\captionsetup[figure]{skip=\figcaptionskip}
+\captionsetup[table]{skip=\tabcaptionskip}
+
+\setlist[enumerate]{topsep=5pt, partopsep=5pt, itemsep=0pt, parsep=0pt}
+\setlength{\topsep}{5pt}
+\setlength{\partopsep}{5pt}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+
+\begin{document}
+\section{実数と連続}
+\subsection{実数}
+\begin{proposition}
+    \begin{equation}
+        \mathbb{N} = \{0, 1, 2, \cdots\}
+    \end{equation}
+    である．
+\end{proposition}
+\begin{proof}
+    $x \in \{0, 1, 2, \cdots\}$とする．このとき，継承的集合の定義より任意の$H \in \Gamma$に対して$x \in H$となるから，$x \in \bigcap_{H \in \Gamma} H = \mathbb{N}$である．
+
+    $x \in \mathbb{N}$とする．$\{0, 1, 2, \cdots\}$自身が継承的集合であるから，$x \in \{0, 1, 2, \cdots\}$である．
+\end{proof}
+
+\subsection{実数列の極限}
+\begin{proposition}
+    任意の実数$\epsilon > 0$に対し，ある自然数$n \in \mathbb{N}$が存在して$\epsilon > 1/n$となる．
+\end{proposition}
+\begin{proof}
+    定理3.2（アルキメデスの原理）より，ある自然数$n \in \mathbb{N}$が存在して$n\epsilon > 1$となる．このとき，$n = 0$と仮定すると$0 > 1$となって矛盾するから，$n \ge 1$である．よって，$\epsilon > 1/n$が成り立つ．
+\end{proof}
+
+\subsection{実数の連続性}
+
+\subsection{$\mathbb{R}^{n}$と$\mathbb{C}$}
+\begin{proposition}
+    （命題1.4.4に関連した不等式）任意の$x, y \in \mathbb{R}^{n}$に対し，
+    \begin{align}
+        |x + y| & \le |x| + |y| \label{eq:1.4.4.1} \\
+        |x - y| & \ge |x| - |y| \label{eq:1.4.4.2} \\
+        |x - y| & \le |x| + |y| \label{eq:1.4.4.3}
+    \end{align}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    \eqref{eq:1.4.4.1}は，
+    \begin{align}
+        |x + y|^{2} & \le |x|^{2} + 2(x|y) + |y|^{2}   \\
+                    & \le |x|^{2} + 2|(x|y)| + |y|^{2} \\
+                    & \le |x|^{2} + 2|x||y| + |y|^{2}  \\
+                    & = (|x| + |y|)^{2}
+    \end{align}
+    より得られる．\eqref{eq:1.4.4.2}は，
+    \begin{equation}
+        |x| = |x - y + y| \le |x - y| + |y|
+    \end{equation}
+    より得られる．\eqref{eq:1.4.4.3}は，
+    \begin{equation}
+        |x - y| \le |x| + |-y| = |x| + |y|
+    \end{equation}
+    より得られる．
+\end{proof}
+
+\subsection{級数}
+\subsection{極限と連続}
+\subsection{コンパクト集合}
+\subsection{中間値の定理}
+
+\section{微分法}
+\subsection{実変数関数の微分法}
+\subsection{平均値の定理}
+\subsection{方向微分と偏微分}
+\subsection{無限小・無限大の次数}
+\subsection{多変数実数値関数の微分法}
+\subsection{多変数ベクトル値関数の微分法}
+\subsection{テイラーの定理と微分}
+\subsection{最大最小と極値}
+
+\section{初等関数}
+\subsection{複素変数関数の微分法}
+\subsection{整級数}
+\subsection{初等関数1}
+\subsection{初等関数2}
+
+\section{積分法}
+\subsection{積分の意味}
+\subsection{積分の定義}
+\begin{proposition}
+    任意の有界閉区間$I = [a_{1}, b_{1}] \times \cdots \times [a_{n}, b_{n}] \subset \mathbb{R}^{n}$をとる．このとき，任意の$\epsilon > 0$に対しある$I$の分割$\varDelta \in \mathcal{D}$が存在して，$d(\varDelta) < \epsilon$となる．
+\end{proposition}
+\begin{proof}
+    任意の$\epsilon > 0$をとる．このとき，任意の$i \in [1, n] \cap \mathbb{N}$に対し
+    \begin{equation}
+        \frac{b_{i} - a_{i}}{\epsilon / 2\sqrt{n}} > 0
+    \end{equation}
+    であるから，定理1,3,7よりある$l_{i} \in \mathbb{N}$が存在して
+    \begin{equation}
+        l_{i} \le \frac{b_{i} - a_{i}}{\epsilon / 2\sqrt{n}} < l_{i} + 1
+    \end{equation}
+    となる．このとき，$[a_{i}, b_{i}]$上の分点を
+    \begin{equation}
+        a_{i} = x_{i, 0} < x_{i, 0} + \frac{b_{i} - a_{i}}{l_{i} + 1} = x_{i, 1} < \cdots < x_{i, m_{i}} = b_{i}
+    \end{equation}
+    のようにとって，$I$の分割$\varDelta$を与える．このとき，任意の$k \in K(\varDelta)$に対し，$x, y \in I_{k}$を任意にとると，
+    \begin{equation}
+        |x - y| = \sqrt{\sum_{i = 1}^{n} (x_{i} - y_{i})^{2}} \le \sqrt{\sum_{i = 1}^{n} \left(\frac{b_{i} - a_{i}}{l_{i} + 1}\right)^{2}} < \sqrt{n\left(\frac{\epsilon}{2\sqrt{n}}\right)^{2}} = \sqrt{n\frac{\epsilon^{2}}{4n}} = \frac{\epsilon}{2}
+    \end{equation}
+    となる．よって，
+    \begin{equation}
+        \sup_{x, y \in I_{k}} |x - y| = d(I_{k}) \le \frac{\epsilon}{2}\ (\forall k \in K(\varDelta))
+    \end{equation}
+    となるから，
+    \begin{equation}
+        d(\varDelta) = \max_{k \in K(\varDelta)} d(I_{k}) \le \frac{\epsilon}{2} < \epsilon
+    \end{equation}
+    が得られる．
+\end{proof}
+
+\begin{proposition}
+    $\mathbb{R}^{n}$の有界閉区間$I$上で定義された有界な連続関数$f: I \to \mathbb{R}$が定数$c$である，すなわち$f = c$を満たすとする．この時，$f$は$I$上可積分で，
+    \begin{equation}
+        \int_{I} f = cv(I)
+    \end{equation}
+    となる．
+\end{proposition}
+\begin{proof}
+    $I$の任意の分割$\varDelta$に対し，
+    \begin{equation}
+        s(f; \varDelta; \xi) = \sum_{k \in K(\varDelta)} f(\xi_{k})v(I_{k}) = c\sum_{k \in K(\varDelta)} v(I_{k}) = cv(I)
+    \end{equation}
+    となる．よって$s(f; \varDelta; \xi) \to cv(I)\ (d(\varDelta) \to 0)$となる．
+\end{proof}
+
+\begin{proposition}
+    \label{prop:BoundedClosedInterval_BoundedFunction_AlmostEveryWhere0_Integral}
+    $\mathbb{R}^{n}$の有界閉区間$I$上で定義された有界な関数$f$が，有限個の点でのみ0でない値をとるとする．この時，$f$は$I$可積分で，
+    \begin{equation}
+        \int_{I} f = 0
+    \end{equation}
+    となる．
+\end{proposition}
+\begin{proof}
+    $m \in \mathbb{N}$個の点$a_{1}, \cdots, a_{m}$で$f(x) \neq 0$とし，$M = \max_{1 \le k \le m} |f(x_{k})|$とする．また，$I$の任意の分割$\varDelta$に対し，
+    \begin{equation}
+        K'(\varDelta) = \{k \in K(\varDelta) \mid f(\xi_{k}) \neq 0\}
+    \end{equation}
+    とする．ここで，任意の分割$\varDelta$によって生じる任意の小区間
+    \begin{equation}
+        I_{k} = [x_{1, j_{k} - 1}, x_{1, j_{k}}] \times \cdots \times [x_{n, j_{k} - 1}, x_{n, j_{k}}]\ (k \in K(\varDelta))
+    \end{equation}
+    に対し，
+    \begin{equation}
+        v(I_{k}) = \prod_{i = 1}^{n} (x_{i, j_{k}} - x_{i, j_{k} - 1}) \le \prod_{i = 1}^{n} |x_{j_{k}} - x_{j_{k} - 1}| \le \prod_{i = 1}^{n} d(I_{k}) \le \prod_{i = 1}^{n} d(\varDelta)
+    \end{equation}
+    が成り立つ．よって，
+    \begin{align}
+        |s(f; \varDelta; \xi)| & = \left|\sum_{k \in K(\varDelta)} f(\xi_{k})v(I_{k})\right|  \\
+                               & = \left|\sum_{k \in K'(\varDelta)} f(\xi_{k})v(I_{k})\right| \\
+                               & \le \sum_{k \in K'(\varDelta)} |f(\xi_{k})v(I_{k})|          \\
+                               & \le \sum_{k \in K'(\varDelta)} Md(\varDelta)^{n}             \\
+                               & \le mMd(\varDelta)^{n}
+    \end{align}
+    となる．ゆえに，任意の$\epsilon > 0$に対し$\delta = (\epsilon/mM)^{1/n}$とすれば，任意の$\varDelta$に対し$d(\varDelta) < \delta$ならば代表点$\xi$の取り方によらず，
+    \begin{equation}
+        |s(f; \varDelta; \xi)| \le mMd(\varDelta)^{n} < mM\delta^{n} = \epsilon
+    \end{equation}
+    となる．したがって，
+    \begin{equation}
+        \lim_{d(\delta) \to 0} s(f; \varDelta; \xi) = \int_{I} f = 0
+    \end{equation}
+    を得る．
+\end{proof}
+
+\subsection{可積分条件}
+\begin{theorem}
+    （定理4.3.6）$f, g$が有界閉区間$I \subset \mathbb{R}^{n}$上で定義された有界な実数値関数で，どちらも$I$上でリーマン可積分とする．この時，$fg$も$I$上リーマン可積分である．
+\end{theorem}
+\begin{proof}
+    $f, g$は$I$上有界だから，ある$C \ge 0$が存在して
+    \begin{equation}
+        |f(x)| \le C,\ |g(x)| \le C\ (\forall x \in I)
+    \end{equation}
+    となる．この時，
+    \begin{align}
+        |f(x)g(x) - f(y)g(y)| & = |f(x)g(x) - f(y)g(x) + f(y)g(x) - f(y)g(y)| \\
+                              & = |(f(x) - f(y))g(x) - f(y)(g(x) - g(y))|     \\
+                              & \le |f(x) - f(y)||g(x)| + |f(y)||g(x) - g(y)| \\
+                              & \le C(|f(x) - f(y)| + |g(x) - g(y)|)
+    \end{align}
+    となる．よって振幅の定義より，
+    \begin{equation}
+        a(fg, I_{k}) \le C(a(f, I_{k}) + a(g, I_{k}))
+    \end{equation}
+    が成り立つ．実際，
+    \begin{equation}
+        a(fg, I_{k}) > C(a(f, I_{k}) + a(g, I_{k}))
+    \end{equation}
+    と仮定すると，ある$\epsilon' > 0$が存在して
+    \begin{equation}
+        a(fg, I_{k}) - \epsilon' > C(a(f, I_{k}) + a(g, I_{k}))
+    \end{equation}
+    となるから，ある$x_{0}, y_{0} \in I_{k}$が存在して，
+    \begin{align}
+        |f(x_{0})g(x_{0}) - f(y_{0})g(y_{0})| & > a(fg, I_{k}) - \epsilon'                           \\
+                                              & > C(a(f, I_{k}) + a(g, I_{k}))                       \\
+                                              & \ge C(|f(x_{0}) - f(y_{0})| + |g(x_{0}) - g(y_{0})|)
+    \end{align}
+    となり矛盾．
+
+    また，$f, g$は$I$上リーマン可積分だから，任意の$\epsilon > 0$に対しある$\delta > 0$が存在して，$d(\varDelta) < \delta$なる任意の$\varDelta \in \mathcal{D}$に対し，
+    \begin{align}
+        0 & \le \sum_{k \in K(\varDelta)} a(fg, I_{k})v(I_{k})                                                            \\
+          & \le \sum_{k \in K(\varDelta)} C(a(f, I_{k}) + a(g, I_{k}))v(I_{k})                                            \\
+          & = C\left(\sum_{k \in K(\varDelta)} a(f, I_{k})v(I_{k}) + \sum_{k \in K(\varDelta)} a(g, I_{k})v(I_{k})\right) \\
+          & < C\left(\frac{\epsilon}{2C} + \frac{\epsilon}{2C}\right) = \epsilon
+    \end{align}
+    となる．よって，
+    \begin{equation}
+        \lim_{d(\varDelta) \to 0} \sum_{k \in K(\varDelta)} a(fg, I_{k})v(I_{k}) = 0
+    \end{equation}
+    となるから，$fg$は$I$上リーマン可積分である．
+\end{proof}
+
+\begin{proposition}
+    $\mathbb{R}^{n}$に含まれる，空でない任意の有界閉集合$I$上の実連続関数$f: I \to \mathbb{R}$は$I$上有界である．
+\end{proposition}
+\begin{proof}
+    定理1.7.4より$I$は点列コンパクトである．よって，定理1.7.3より$f$は$I$上で最大値$M$，最小値$m$に達する．従って，$c = \max\{M, m\} \in \mathbb{R}$とすると，
+    \begin{equation}
+        |f(x)| \le c\ (\forall x \in I)
+    \end{equation}
+    となる．よって$f$は$I$上有界である．
+\end{proof}
+
+\subsection{連続関数の可積分性}
+\begin{theorem}
+    （定理4.4.3）$I$が$v(I) > 0$なる$n$次元有界閉区間で，$f, g: I \to \mathbb{R}$が$I$上連続で$f(x) \ge g(x)\ (\forall x \in I)$でかつ$f(x_{0}) > g(x_{0})$なる$x_{0} \in I$が存在するとする．この時，
+    \begin{equation}
+        \int_{I} f > \int_{I} g
+    \end{equation}
+    が成り立つ．
+\end{theorem}
+\begin{proof}
+    $h = g - f$は$f \ge g$より$h \le 0$かつ$f(x_{0}) > g(x_{0})$より$h(x_{0}) > 0$である．$a = h(x_{0}) / 2 > 0$とおく．$f, g$が$I$上で連続だから，定理1.6.6より$h$も$I$上で連続である．よって，ある$\epsilon > 0$が存在して任意の$x \in U(x_{0}, \epsilon) \cap I$に対して$|h(x) - h(x_{0})| < a$となる．したがって
+    \begin{equation}
+        h(x) - h(x_{0}) > -a \Leftrightarrow h(x) > h(x_{0}) - a = a
+    \end{equation}
+    が成り立つ．
+
+    ここで，$x_{0} = (x_{0, i}, \cdots, x_{0, n})$とする．$I = [a_{1}, b_{1}] \times \cdots \times [a_{n}, b_{n}]$に対して$a_{i} \le x_{0, i} \le b_{i}\ (1 \le i \le n)$であり，$v(I) > 0$より$a_{i} < b_{i}\ (1 \le i \le n)$が成り立つことにも注意する．
+
+    まず，$a_{i} = x_{0, i} < b_{i}$とする．この時，ある$\delta_{i} > 0$が存在して
+    \begin{equation}
+        x_{0, i} + \delta_{i} < \min\left\{b_{i}, x_{0, i} + \frac{\epsilon}{\sqrt{n}}\right\}
+    \end{equation}
+    となることから，区間$[x_{0, i}, x_{0, i} + \delta_{i}] = [c_{i}, d_{i}]$を得る．次に，$a_{i} < b_{i} = x_{0, i}$とする．このとき，ある$\delta_{i} > 0$が存在して
+    \begin{equation}
+        x_{0, i} - \delta_{i} > \max\left\{a_{i}, x_{0, i} - \frac{\epsilon}{\sqrt{n}}\right\}
+    \end{equation}
+    となることから，区間$[x_{0, i} - \delta_{i}, x_{0, i}] = [c_{i}, d_{i}]$を得る．最後に，$a_{i} < x_{0, i} < b_{i}$とする．この時，ある$\delta_{i} > 0$が存在して
+    \begin{equation}
+        \max\left\{a_{i}, x_{0, i} - \frac{\epsilon}{\sqrt{n}}\right\} < x_{0, i} - \delta_{i} < x_{0, i} < x_{0, i} + \delta_{i} < \min\left\{b_{i}, x_{0, i} + \frac{\epsilon}{\sqrt{n}}\right\}
+    \end{equation}
+    となることから，区間$[x_{0, i} - \delta_{i}, x_{0, i} + \delta_{i}] = [c_{i}, d_{i}]$を得る．
+
+    上記の手続きに従って$J = [c_{1}, d_{1}] \times \cdots \times [c_{n}, d_{n}]$を得る．この時，
+    \begin{equation}
+        [c_{i}, d_{i}] \subset [a_{i}, b_{i}]\ (1 \le i \le n)
+    \end{equation}
+    より$J \subset I$である．また，任意の$x \in J$をとると，任意の$i \in \{1, \cdots, n\}$に対し
+    \begin{equation}
+        x_{0, i} - \frac{\epsilon}{\sqrt{n}} < x_{i} < x_{0, i} + \frac{\epsilon}{\sqrt{n}} \Leftrightarrow |x_{i} - x_{0, i}| < \frac{\epsilon}{\sqrt{n}} \Leftrightarrow (x_{i} - x_{0, i})^{2} < \frac{\epsilon^{2}}{n}
+    \end{equation}
+    であるから，
+    \begin{equation}
+        |x_{0} - x|^{2} = \sum_{i = 1}^{n} (x_{0, i} - x_{i})^{2} < \sum_{i = 1}^{n} \frac{\epsilon^{2}}{n} = \epsilon^{2}
+    \end{equation}
+    よって，$|x_{0} - x| < \epsilon$となるから$x \in U(x_{0}, \epsilon)$である．従って，$J \subset U(x_{0}, \epsilon) \cap I$となるから，$J$上で$h \ge a$が成り立つ．また，$c_{i} < d_{i}\ (1 \le i \le n)$であるから，$v(J) > 0$も満たす．$x_{0} \in J$も$J$の作り方より成り立つ．
+
+    以上の準備のもとで，今$I$の分割$\varDelta$で，それによって生じる小区間の一つが$I_{k_{0}} = J$となるものを取る．
+
+    ここで，$I$は有界閉集合だから定理1.7.4より点列コンパクトであり，$f, g, h$は$I$上の連続な実数値関数で，$v(I) > 0$より$I \neq \emptyset$であるから，定理1.7.3より$f, g, h$は$I$上で最大値，最小値に達する．すなわち，$I$上で有界な関数である．また，定理4.4.2より，$f, g, h$は$I$上リーマン可積分である．
+
+    また，定理4.3.8より
+    \begin{equation}
+        \int_{I} h = \sum_{k \in K(\varDelta)} \int_{I_{k}} h
+    \end{equation}
+    である．
+
+    次に，任意の$k \in K(\varDelta)$をとり，
+    \begin{equation}
+        \int_{I_{k}} h = \lim_{d(\varDelta) \to 0} \sum_{l \in K(\varDelta_{k})} \left(\inf_{x \in I_{k}} h(x)\right) v(I_{k}) < 0
+    \end{equation}
+    と仮定する．この時$h(x) \ge 0\ (\forall x \in I_{k})$より
+    \begin{equation}
+        \sum_{l \in K(\varDelta_{k})} \left(\inf_{x \in I_{k}} h(x)\right) v(I_{k}) \ge 0\ (\forall \varDelta_{k})
+    \end{equation}
+    であるから，ある$\epsilon' > 0$が存在して任意の$\delta > 0$に対し，ある$\varDelta_{k}$が存在して
+    \begin{equation}
+        d(\varDelta_{k}) < \delta \land \sum_{l \in K(\varDelta_{k})} \left(\inf_{x \in I_{k}} h(x)\right) v(I_{k}) - \int_{I_{k}} h > \epsilon'
+    \end{equation}
+    となり矛盾．従って
+    \begin{equation}
+        \int_{I_{k}} h \ge 0
+    \end{equation}
+    である．今，$J = I_{k_{0}}$であったから，
+    \begin{equation}
+        \sum_{k \in K(\varDelta)} \int_{I_{k}} h \ge \int_{I_{k_{0}}} h = \int_{J} h
+    \end{equation}
+
+    さらに，定数$a$に対し，
+    \begin{equation}
+        \int_{J} a = av(J)
+    \end{equation}
+    であった（4.2の例1）．ここで，$J$上では$h \ge a$であり，$a, v(J) > 0$であったことも合わせて，
+    \begin{equation}
+        h \ge \int_{J} h \ge \int_{J} a = av(I) > 0
+    \end{equation}
+    を得る（定理4.2.2を用いた）．
+
+    以上のことから，
+    \begin{equation}
+        \int_{I} (f - g) = \int_{I} h = \sum_{k \in K(\varDelta)} \int_{I_{k}} h \ge \int_{J} h \ge \int_{J} a = av(J) > 0
+    \end{equation}
+    となる．従って定理4.2.1より，
+    \begin{equation}
+        \int_{I} f > \int_{I} g
+    \end{equation}
+    が得られる．
+\end{proof}
+
+\begin{proposition}
+    （定理3.5に類似した証明）$f$が$I = [a, b] \subset \mathbb{R}$上で有界かつリーマン可積分とする．この時$|f|$もリーマン可積分であり，
+    \begin{equation}
+        \left|\int_{a}^{b}f\right| \le \left|\int_{a}^{b}|f|\right|
+    \end{equation}
+    となる．
+\end{proposition}
+\begin{proof}
+    定理4.3.5より$|f|$は$I$上リーマン可積分である．$a \le b$の時，定理4.3.5より
+    \begin{equation}
+        \left|\int_{a}^{b} f\right| = \left|\int_{[a, b]} f\right| \le \int_{[a, b]} |f| = \int_{a}^{b} |f| \le \left|\int_{a}^{b} |f|\right|
+    \end{equation}
+    となる．一方，$a > b$の時，
+    \begin{equation}
+        \left|\int_{a}^{b} f\right| = \left|- \int_{[b, a]} f\right| = \left|\int_{[b, a]} f\right| \le \int_{[b, a]} |f| = - \int_{a}^{b} |f| \le \left|\int_{a}^{b} |f|\right|
+    \end{equation}
+    となる．
+\end{proof}
+
+\subsection{一変数関数の積分}
+\subsection{不定積分の計算}
+\begin{proposition}
+    （命題4.6.1）実係数の有理関数$R(x) = g(x)/f(x)\ （f, gは実係数多項式で，\deg g < \deg f）$の分母$f(x)$の相異なる実根が$a_{j}\ (a \le j \le k)$，$a_{j}$の重複度が$m_{j}$，相異なる虚根が$a_{j} \pm ib_{j}\ (k + 1 \le j \le l, b_{j} \neq 0)$で，その重複度が$m_{j}$とする時，$R(x)$は
+    \begin{equation}
+        \label{eq:4.6.1}
+        R(x) = \sum_{j = 1}^{k}\sum_{m = 1}^{m_{j}}\frac{c_{jm}}{(x - a_{j})^{m}} + \sum_{j = k + 1}^{l}\sum_{m = 1}^{m_{j}}\frac{d_{jm}x + e_{jm}}{((x - a_{j})^{2} + b_{j}^{2})^{m}}
+    \end{equation}
+    と表される．ただし，$c_{jm}, d_{jm}, e_{jm} \in \mathbb{R}$である．
+\end{proposition}
+\begin{proof}
+    $a \in \mathbb{R}$が$f(x) = 0$の$m$重根であるとき，$f(x) = (x - a)^{m}\varphi(x), \varphi(a) \neq 0$となる多項式$\varphi(x)$がある．$A_{m} = g(a)/\varphi(a)$とおけば$A_{m}$は実数で，$g(x) -  A_{m}\varphi(x)$は$x = a$で0となるから，$g(x) - A_{m}\varphi(x) = (x - a)g_{1}(x)$となる．この時，
+    \begin{equation}
+        \frac{g(x)}{f(x)} = \frac{A_{m}\varphi(x) + (x - a)g_{1}(x)}{(x - a)^{m}\varphi(x)} = \frac{A}{(x - a)^{m}} + \frac{g_{1}(x)}{f_{1}(x)}
+    \end{equation}
+    となる．ここで，$f_{1}(x) = (x - a)^{m - 1}\varphi(x)$とおいた．上記の手続きを$k$回繰り返した時，$f_{k}(x) = (x - a)^{m - k}\varphi(x)$となるから，特に$f_{m}(x) = \varphi(x) = f(x)/(x - a)^{m}$となるまで$m$回繰り返すことが可能である．この時，
+    \begin{equation}
+        \frac{g(x)}{f(x)} = \sum_{p = 1}^{m} \frac{A_{p}}{(x - a)^{p}} + \frac{g_{m}(x)}{f_{m}(x)},\ \deg g_{m} < \deg f_{m}
+    \end{equation}
+    の形となる．上記の手続きを$f_{m}$の$a$と異なる残りの実根全てに対して適用すれば，\eqref{eq:4.6.1}の実根の部分が得られ，残りの分母は$f$の虚根のみを根とする多項式である．そこで今度は$\alpha = a + bi\ (b \neq 0)$が$f$の$m$重根とする．この時，$\overline{\alpha}$も$f$の$m$重根で$f(x) = ((x - a)^{2} + b^{2})^{m}\psi(x)$と表される．実際，実係数多項式$f$の係数を$\{c_{l}\}_{l = 0}^{L}\ (L = \deg f)$とすると，任意の$z \in \mathbb{C}$に対し，
+    \begin{equation}
+        \overline{f(z)} = \overline{\sum_{l = 0}^{L} c_{l}z^{l}} = \sum_{l = 0}^{L} \overline{c_{l}z^{l}} = \sum_{l = 0}^{L} c_{l}\overline{z^{l}} = f(\overline{z})
+    \end{equation}
+    となるから，特に$f$の$m$重根$\alpha$に対し，$f(\alpha) = 0$より$\overline{f(\alpha)} = f(\overline{\alpha}) = 0$となる．また，$f^{(k)}(\alpha) = 0\ (k = 0, \cdots, m - 1)$より，$\overline{f^{(k)}(\alpha)} = f^{(k)}(\overline{\alpha}) = 0\ (k = 0, \cdots, m - 1)$となる．従って，$\overline{\alpha}$も$f$の$m$重根である（ここあってるか微妙．代数系で出てくるのかも．）．$\overline{\alpha}$も$f$の$m$重根であることを認めると，$\alpha$も$f$の$m$重根であったから，
+    \begin{align}
+        f(x) & = (x - \alpha)^{m}(x - \overline{\alpha})^{m}\psi(x) \\
+             & = ((x - \alpha)(x - \overline{\alpha}))^{m}\psi(x)   \\
+             & = ((x - (a + bi))(x - (a - bi)))^{m}\psi(x)          \\
+             & = ((x - a)^{2} + b^{2})^{m}\psi(x)
+    \end{align}
+    となる．$\psi(a \pm bi) \neq 0$であるから，
+    \begin{equation}
+        g(\alpha) = (B\alpha + C)\psi(\alpha),\ g(\overline{\alpha}) = (B\overline{\alpha} + C)\psi(\overline{\alpha})
+    \end{equation}
+    によって，$B,C$を定めることができる．$g$は実係数多項式で，$\psi(x) = f(x) / ((x - a)^{2} + b^{2})^{m}$より$\psi$も実係数多項式である（ここ微妙．多項式同士の割り算なので，実係数の掛け算と引き算しか生じないから得られる$\psi$も実係数多項式だと考えた．）．これを認めれば，$f$で示した事実に基づき，$g(\overline{\alpha}) = \overline{g(\alpha)},\ \psi(\overline{\alpha}) = \overline{\psi(\alpha)}$となる．これより，$B, C \in \mathbb{R}$が示される．実際，
+    \begin{equation}
+        \overline{g(\alpha)} = \overline{(B\alpha + C)\psi(\alpha)} = (\overline{B}\overline{\alpha} + \overline{C})\psi(\overline{\alpha})
+    \end{equation}
+    であるから，$g(\overline{\alpha}) = \overline{g(\alpha)}$と合わせて
+    \begin{equation}
+        (\overline{B}\overline{\alpha} + \overline{C})\psi(\overline{\alpha}) = (B\overline{\alpha} + C)\psi(\overline{\alpha})
+    \end{equation}
+    となる．よって，$\overline{B} = B,\ \overline{C} = C$となるから，$B, C \in \mathbb{R}$である．この時，$g(x) - (Bx + C)\psi(x)$は$x = \alpha, \overline{\alpha}$で0となり，$b \neq 0$より$\alpha \neq \overline{\alpha}$だから，
+    \begin{equation}
+        g(x) - (Bx + C)\psi(x) = ((x - \alpha)(x - \overline{\alpha}))G_{1}(x) = ((x - a)^{2} + b^{2})G_{1}(x)
+    \end{equation}
+    となる．そこで，
+    \begin{equation}
+        \frac{g(x)}{f(x)} = \frac{Bx + C}{((x - a)^{2} + b^{2})} + \frac{G_{1}(x)}{F_{1}(x)}
+    \end{equation}
+    を得る．ここで，$F_{1}(x) = ((x - a)^{2} + b^{2})^{m - 1}\psi(x)$である．そこで，実根の場合と同様に上記の手続きを繰り返せば，\eqref{eq:4.6.1}の虚根の部分が得られる．
+
+    この先はわからなかった．
+\end{proof}
+
+\begin{proposition}
+    （p.244 注意2の計算にて用られる関係式）$x \in \mathbb{R}$に対し，
+    \begin{equation}
+        \arctan x = \frac{\pi}{2} - \arctan \frac{1}{x}
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    $\theta = \arctan x$，$\phi = \arctan \frac{1}{x}$とすると，$\theta, \phi \in (-\pi/2, \pi/2)$で，
+    \begin{equation}
+        \tan \theta = x,\ \tan \phi = \frac{1}{x} = \frac{1}{\tan \theta}
+    \end{equation}
+    が成り立つ．よって，
+    \begin{align}
+         & \frac{\sin \phi}{\cos \phi} = \frac{\cos \theta}{\sin \theta}     \\
+         & \Leftrightarrow \sin \phi \sin \theta = \cos \phi \cos \theta     \\
+         & \Leftrightarrow \cos \phi \cos \theta - \sin \phi \sin \theta = 0 \\
+         & \Leftrightarrow \cos (\phi + \theta) = 0
+    \end{align}
+    いま，$\phi + \theta \in (-\pi, \pi)$だから，$\phi + \theta = \pi/2$となる．よって，
+    \begin{equation}
+        \arctan x = \theta = \frac{\pi}{2} - \phi = \frac{\pi}{2} - \arctan \frac{1}{x}
+    \end{equation}
+    となる．
+\end{proof}
+
+\subsection{累次積分}
+
+\subsection{有界集合上の積分}
+\begin{proposition}
+    $\mathbb{R}^{n}$の有界部分集合$A$に対し，$A \subset I$なる有界閉区間$I$が存在する．
+\end{proposition}
+\begin{proof}
+    $A$は有界だから，ある$\epsilon > 0$が存在して$A \subset U(0, \epsilon)$となる．この時，任意の$a = (a_{1}, \cdots, a_{n}) \in A$および任意の$i \in [1, n] \cap \mathbb{N}$に対し，$|a_{i}| \le |a| < \epsilon$が成り立つ．よって，$J = [-\epsilon, \epsilon] \times \cdots \times [-\epsilon, \epsilon]$とすれば$J$は有界閉区間で，$A \subset J$を満たす．
+\end{proof}
+
+\begin{proposition}
+    $\mathbb{R}^{n}$の有界部分集合$A$に対し，$A \subset I$となる有界閉区間$I$をとる．このとき，$A$が体積確定であるための必要十分条件は，$\chi_{A}$が$I$上可積分なことである．
+\end{proposition}
+\begin{proof}
+    $f: A \to \mathbb{R}$を$f = 1$とすると，定義4.8.1における$f^{\ast}: I \to \mathbb{R}$は
+    \begin{equation}
+        f^{\ast}(x) =
+        \begin{cases}
+            f(x) = 1 & (x \in A)    \\
+            0        & (x \notin A)
+        \end{cases}
+    \end{equation}
+    となり，$f^{\ast} = \chi_{A}$が成り立つ．
+
+    （必要性）$A$が体積確定だから，$f = 1$は$A$上可積分である．よって$f^{\ast} = \chi_{A}$は$I$上可積分である．
+
+    （十分性）$\chi_{A} = f^{\ast}$が$I$上可積分だから，$f = 1$は$A$上可積分である．よって$A$は体積確定である．
+\end{proof}
+
+\begin{proposition}
+    $\mathbb{R}^{n}$において$\emptyset$は体積0である．
+\end{proposition}
+\begin{proof}
+    $\emptyset \subset I$となる任意の有界閉区間$I$をとる．この時，定義関数$\chi_{\emptyset}$は$I$上で定数0であるから$I$上連続であり，よって$I$上可積分で，
+    \begin{equation}
+        \int_{I} \chi_{\emptyset} = 0
+    \end{equation}
+    が成り立つ．従って$v(\emptyset) = 0$となる．
+\end{proof}
+
+\begin{proposition}
+    $\mathbb{R}^{n}$の有界部分集合$A$上の有界な実数値関数$f$に対し，$A \subset I$となる有界閉区間$I$をとる．ここで，任意の$x \in I$に対し
+    \begin{equation}
+        f^{\ast}(x) =
+        \begin{cases}
+            f(x) & (x \in A)    \\
+            0    & (x \notin A)
+        \end{cases}
+    \end{equation}
+    として$f^{\ast}: I \to \mathbb{R}$を定義する．このとき，$A$の任意の部分集合$B$に対して，
+    \begin{equation}
+        (f|_B)^{\ast} = f^{\ast}\chi_{B}
+    \end{equation}
+    が成り立つ．ここで，$f|_B$は$f$を$B$上に制限した関数とする．
+\end{proposition}
+\begin{proof}
+    \begin{align}
+        (f|_B)^{\ast}(x)       & =
+        \begin{cases}
+            f(x) & (x \in B)    \\
+            0    & (x \notin B)
+        \end{cases}        \\
+        f^{\ast}(x)\chi_{B}(x) & =
+        \begin{cases}
+            f(x) & (x \in B)    \\
+            0    & (x \notin B)
+        \end{cases}
+    \end{align}
+    より，$(f|_B)^{\ast} = f^{\ast}\chi_{B}$である．
+\end{proof}
+
+\begin{proposition}
+    $A \subset B$なる任意の有界集合$A, B \subset \mathbb{R}^{n}$をとる．このとき，$\chi_{A},\chi_{B}: \mathbb{R}^{n} \to \mathbb{R}$を
+    \begin{align}
+        \chi_{A}(x) & =
+        \begin{cases}
+            1 & (x \in A)    \\
+            0 & (x \notin A)
+        \end{cases} \\
+        \chi_{B}(x) & =
+        \begin{cases}
+            1 & (x \in B)    \\
+            0 & (x \notin B)
+        \end{cases}
+    \end{align}
+    とすると，$\mathbb{R}^{n}$上$\chi_{A} \le \chi_{B}$が成り立つ．
+\end{proposition}
+\begin{proof}
+    任意の$x \in \mathbb{R}^{n}$をとる．$x \in A$のとき，
+    \begin{equation}
+        \chi_{A}(x) = 1 = \chi_{A}
+    \end{equation}
+    次に，$x \notin A$とする．この時$x \in B$または$x \notin B$である．$x \in B$の時，
+    \begin{equation}
+        \chi_{A}(x) = 0 < 1 = \chi_{B}(x)
+    \end{equation}
+    $x \notin B$の時，
+    \begin{equation}
+        \chi_{A}(x) = 0 = \chi_{B}(x)
+    \end{equation}
+    よって$\chi_{A} \le \chi_{B}$である．
+\end{proof}
+
+\begin{proposition}
+    \label{prop:p260_exp4_2}
+    任意の$I = (a_{1}, b_{1}) \times \cdots \times (a_{n}, b_{n}) \subset \mathbb{R}^{n}$をとる．ここで，任意の$i \in [1, n] \cap \mathbb{N}$に対し，
+    \begin{align}
+        A_{i} & = \{x = (x_{1}, \cdots, x_{n}) \in I \mid x_{i} = a_{i}\} \\
+        B_{i} & = \{x = (x_{1}, \cdots, x_{n}) \in I \mid x_{i} = b_{i}\}
+    \end{align}
+    とすると，
+    \begin{equation}
+        \overline{I} = [a_{1}, b_{1}] \times \cdots \times [a_{n}, b_{n}] = I \cup \left(\bigcup_{i = 1}^{n} A_{i}\right) \cup \left(\bigcup_{i = 1}^{n} B_{i}\right)
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    $x \in \overline{I}$を任意にとる．任意の$i \in [1, n] \cap \mathbb{N}$に対し$x_{i} \in (a_{i}, b_{i})$が成り立つとすると，$x \in I$となる．一方，ある$i_{0} \in [1, n] \cap \mathbb{N}$が存在して$x_{i_{0}} \notin (a_{i_{0}}, b_{i_{0}})$とすると，$x_{i_{0}} = a_{i_{0}} \lor x_{i_{0}} = b_{i_{0}}$となる．$x_{i_{0}} = a_{i_{0}}$ならば$x \in A_{i_{0}} \subset \bigcup_{i = 1}^{n} A_{i}$で，$x_{i_{0}} = b_{i_{0}}$ならば$x \in B_{i_{0}} \subset \bigcup_{i = 1}^{n} B_{i}$となる．よって$x \in I \cup \left(\bigcup_{i = 1}^{n} A_{i}\right) \cup \left(\bigcup_{i = 1}^{n} B_{i}\right)$が成り立つ．
+
+    次に，$x \in I \cup \left(\bigcup_{i = 1}^{n} A_{i}\right) \cup \left(\bigcup_{i = 1}^{n} B_{i}\right)$を任意にとる．$x \in I$とすると，$I \subset \overline{I}$より$x \in \overline{I}$である．$x \in \bigcup_{i = 1}^{n} A_{i}$とすると，ある$i_{0} \in [1, n] \cap \mathbb{N}$が存在して$x \in A_{i_{0}}$であり，このとき$x_{i} \in [a_{i}, b_{i}]\ (\forall i \in [1, n] \cap \mathbb{N})$となるから，$x \in \overline{I}$である．$x \in \bigcup_{i = 1}^{n} B_{i}$の場合も同様にして，$x \in \overline{I}$が示される．
+\end{proof}
+
+\begin{proposition}
+    \label{prop:p260_exp4_3}
+    任意の$I = (a_{1}, b_{1}) \times \cdots \times (a_{n}, b_{n}) \subset \mathbb{R}^{n}$は体積確定である．
+\end{proposition}
+\begin{proof}
+    任意の$\epsilon  > 0$をとる．このとき$\overline{I}$の任意の分割$\varDelta$をとると，
+    \begin{equation}
+        K(\varDelta) = \{k \in K(\varDelta) \mid \overline{I}_{k} \subset I\} \cup \{k \in K(\varDelta) \mid \overline{I}_{k} \not\subset I\} = K_{1}(\varDelta) \cup K_{2}(\varDelta)
+    \end{equation}
+    となる．ここで，任意の$k \in K_{1}(\varDelta)$に対し，$\overline{I}_{k} \subset I$より
+    \begin{equation}
+        m_{k} = 1,\ M_{k} = 1
+    \end{equation}
+    が成り立つ．一方，任意の$k \in K_{2}(\varDelta)$に対し，
+    \begin{equation}
+        m_{k} = 0,\ M_{k} = 1
+    \end{equation}
+    が成り立つ．実際，$\overline{I}_{k} \not\subset I$より$\overline{I} \cap \overline{I} \setminus I \neq \emptyset$であるから$m_{k} = 0$となり，$\overline{I}_{k} = [x_{1, j_{1} - 1}, x_{1, j_{1}}] \times \cdots \times [x_{n, j_{n} - 1}, x_{n, j_{n}}]$とすると，分点の与え方より$x_{i, j_{i} - 1} < x_{i, j_{i}}\ (\forall i \in [1, n] \cap \mathbb{N})$であるから，$\overline{I}_{k} \not\subset \overline{I} \setminus I$となる．よって，$\overline{I}_{k} \cap I \neq \emptyset$より$M_{k} = 1$となる．よって，
+    \begin{align}
+        S_{\varDelta} - s_{\varDelta} & = \sum_{k \in K(\varDelta)} M_{k}v(I_{k}) - \sum_{k \in K(\varDelta)} m_{k}v(I_{k})                             \\
+                                      & = \sum_{k \in K(\varDelta)} (M_{k} - m_{k})v(I_{k})                                                             \\
+                                      & = \sum_{k \in K_{1}(\varDelta)} (M_{k} - m_{k})v(I_{k}) + \sum_{k \in K_{2}(\varDelta)} (M_{k} - m_{k})v(I_{k}) \\
+                                      & = \sum_{k \in K_{2}(\varDelta)} v(I_{k})
+    \end{align}
+    を得る．ここで，
+    \begin{equation}
+        d(\varDelta) < \frac{\epsilon}{|K_{2}(\varDelta)| \max\{b_{i} - a_{i} \mid i \in [1, n] \cap \mathbb{N}\}} = \delta
+    \end{equation}
+    と満たす任意の$\varDelta \in \mathcal{D}$をとる．このとき，
+    \begin{equation}
+        \sum_{k \in K_{2}(\varDelta)}v(I_{k}) \le \sum_{k \in K_{2}(\varDelta)}d(\varDelta)\max\{b_{i} - a_{i} \mid i \in [1, n] \cap \mathbb{N}\} < \sum_{k \in K_{2}(\varDelta)} \frac{\epsilon}{|K_{2}(\varDelta)|} = \epsilon
+    \end{equation}
+    従って定理4.3.3より$\chi_{I}$は$\overline{I}$上可積分であるから，$I$は体積確定である．
+\end{proof}
+
+\begin{proposition}
+    体積確定の有界集合$A \subset \mathbb{R}^{n}$上で，体積$0$の$B \subset A$を除いて定義された有界関数$f: A \setminus B \to \mathbb{R}$が$A \setminus B$上可積分とする．このとき，$B$上での値をどのように定義して$f$を$A$上の関数$f^{\ast}$に拡張しても，$f^{\ast}$は$A$上可積分で
+    \begin{equation}
+        \int_{A} f^{\ast} = \int_{A \setminus B} f
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    命題4.8.4より$f^{\ast}$は$B$上可積分であり，$A \setminus B$上で$f = f^{\ast}$であるから$f^{\ast}$は$A \setminus B$上でも可積分である．よって，$A = (A \setminus B) \cup B$だから定理4.8.5より$f^{\ast}$は$A$上可積分で，
+    \begin{equation}
+        \int_{A} f^{\ast} = \int_{A \setminus B} f^{\ast} + \int_{B} f^{\ast} = \int_{A \setminus B} f
+    \end{equation}
+    が成り立つ．ここで，$\int_{B} f^{\ast} = 0$を用いた．
+\end{proof}
+
+\subsection{零集合と可積分条件}
+\begin{proposition}
+    （命題$4.9.1$で用いた有界開区間の取り方）任意の有界閉区間$I = [a_{1}, b_{1}] \times \cdots \times [a_{n}, b_{n}]$に対し，ある有界開区間$J$が存在して，
+    \begin{equation}
+        I \subset J,\ v(J) = 2^{n}v(I)
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    \begin{equation}
+        c = \left(\frac{a_{1} + b_{1}}{2}, \cdots, \frac{a_{n} + b_{n}}{2}\right)
+    \end{equation}
+    として，
+    \begin{align}
+        a_{i}' & = c_{i} - 2(c_{i} - a_{i}) = 2a_{i} - c_{i} \\
+        b_{i}' & = c_{i} + 2(b_{i} - c_{i}) = 2b_{i} - c_{i}
+    \end{align}
+    により$J = (a_{1}', b_{1}') \times \cdots \times (a_{n}', b_{n}')$を定める．このとき任意の$x \in J$をとると，任意の$i \in \{1, \cdots, n\}$に対し$M_{i} = \max\{|a_{i}'|, |b_{i}|'\}$とすれば，
+    \begin{equation}
+        -M_{i} \le -|a_{i}'| \le a_{i}' \le x_{i} \le b_{i}' \le |b_{i}'| \le M_{i}
+    \end{equation}
+    より$|x_{i}| \le M_{i}$を得る．これより，
+    \begin{equation}
+        |x| = \sqrt{\sum_{i = 1}^{n} x_{i}^{2}} \le \sqrt{\sum_{i = 1}^{n} M_{i}^{2}} = M
+    \end{equation}
+    となる．よって，$J \subset U(0, M + 1)$となるから，$J$は有界である．
+
+    次に，任意の$x \in I$をとる．このとき任意の$i \in \{1, \cdots, n\}$に対し，
+    \begin{equation}
+        a_{i} < c_{i} \Leftrightarrow 2a_{i} - c_{i} < a_{i} \Leftrightarrow a_{i}' < a_{i}
+    \end{equation}
+    かつ
+    \begin{equation}
+        c_{i} < b_{i} \Leftrightarrow b_{i} < 2b_{i} - c_{i} \Leftrightarrow b_{i} < b_{i}'
+    \end{equation}
+    より，$x_{i} \in (a_{i}', b_{i}')$となるから，$x \in J$である．また，
+    \begin{equation}
+        v(J) = \prod_{i = 1}^{n} (b_{i}' - a_{i}') = \prod_{i = 1}^{n} 2(b_{i} - a_{i}) = 2^{n}v(I)
+    \end{equation}
+    も得られる．
+\end{proof}
+
+\begin{proposition}
+    $\mathbb{R}^{n}$の有界体積確定集合$A$が$v(A) = 0$を満たすとする．このとき，任意の$B \subset A$は$v(B) = 0$となる．
+\end{proposition}
+\begin{proof}
+    定理4.9.1より，任意の$\epsilon > 0$に対しある有限個の有界閉区間$I_{1}, \cdots, I_{m}$が存在して，
+    \begin{equation}
+        B \subset A \subset \bigcup_{k = 1}^{m} I_{k},\ \sum_{k = 1}^{m} v(I_{k}) < \epsilon
+    \end{equation}
+    となる．よって再び定理4.9.1より，$v(B) = 0$である．
+\end{proof}
+
+\begin{proposition}
+    （振幅における証明）任意の有界閉区間$I \subset \mathbb{R}^{n}$をとる．有界関数$f: I \to \mathbb{R}^{n}$に対し，
+    \begin{equation}
+        m = \inf_{x \in I} f(x),\ M = \sup_{x \in I} f(x)
+    \end{equation}
+    とすると，
+    \begin{equation}
+        \sup_{x, y \in I} |f(x) - f(y)| = M - m
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    任意の$x, y \in I$をとる．$f(x) = f(y)$のとき，
+    \begin{equation}
+        |f(x) - f(y)| = 0 \le M - m
+    \end{equation}
+    となる．$f(x) < f(y)$のとき，
+    \begin{equation}
+        |f(x) - f(y)| = f(y) - f(x) \le M - m
+    \end{equation}
+    となる．$f(x) > f(y)$のときも同様に$|f(x) - f(y)| \le M - m$となる．
+
+    次に，任意の$\epsilon > 0$をとる．このとき，
+    \begin{gather}
+        \exists x \in I,\ M - \frac{\epsilon}{2} < f(x) \\
+        \exists y \in I,\ f(y) < m + \frac{\epsilon}{2}
+    \end{gather}
+    となる．このとき$f(x) > f(y)$であり，
+    \begin{equation}
+        |f(x) - f(y)| = f(x) - f(y) > \left(M - \frac{\epsilon}{2}\right) - \left(m - \frac{\epsilon}{2}\right) = M - m - \epsilon
+    \end{equation}
+    が得られる．
+\end{proof}
+
+\begin{proposition}
+    有界関数$f: A \to \mathbb{R}$と，任意の$x \in A$をとる．このとき，任意の$\delta > 0$に対し，
+    \begin{equation}
+        a(f, x) \le a(f, U(x, \delta) \cap A)
+    \end{equation}
+    である．
+\end{proposition}
+\begin{proof}
+    ある$\delta_{0} > 0$が存在して，$a(f, x) > a(f, U(x, \delta_{0}) \cap A)$を満たすと仮定する．このとき，ある$\epsilon_{0} > 0$が存在して$a(f, x) - a(f, U(x, \delta_{0}) \cap A) > \epsilon_{0}$となる．ここで，$a(f, U(x, \delta) \cap A)$は$\delta$について単調増加だから，任意の$\delta > 0$に対し$\delta_{0} \ge \delta$ならば$a(f, U(x, \delta_{0}) \cap A) \ge a(f, U(x, \delta) \cap A)$となる．よってこのとき
+    \begin{equation}
+        a(f, x) - a(f, U(x, \delta) \cap A) \ge a(f, x) - a(f, U(x, \delta_{0}) \cap A) > \epsilon_{0}
+    \end{equation}
+    となる．したがって，任意の$\gamma > 0$に対しある$\delta_{1} > 0$が存在して，$\delta_{1} < \gamma$かつ$a(f, x) - a(f, U(x, \delta) \cap A) > \epsilon_{0}$となる．これは矛盾である．
+\end{proof}
+
+\begin{proposition}
+    有界関数$f: A \to \mathbb{R}$をとる．任意の$x \in A$に対し，$a(f, x) \ge 0$である．
+\end{proposition}
+\begin{proof}
+    $a(f, x) < 0$と仮定する．任意の$\delta > 0$に対し$a(f, U(x, \delta) \cap A) \ge 0$であるから，$a(f, U(x, \delta) \cap A) - a(f, x) > 0$となる．よって，ある$\epsilon_{0} > 0$が存在して，$a(f, U(x, \delta) \cap A) - a(f, x) > \epsilon_{0}$となる．このとき，任意の$\gamma > 0$に対しある$\delta_{0} > 0$が存在して，$\delta_{0} < \gamma$かつ$a(f, U(x, \delta_{0}) \cap A) - a(f, x) > \epsilon_{0}$となり，矛盾．
+\end{proof}
+
+\begin{proposition}
+    $\mathbb{R}^{n}$の有界集合$A$に対し，$A$の境界$A^{b}$は有界である．
+\end{proposition}
+\begin{proof}
+    任意の$x \in A^{b}$をとる．ここで，任意の$n \in \mathbb{N} \setminus \{0\}$に対し$U(x, 1/n) \cap A \neq \emptyset$であるから，$x_{n} \in U(x, 1/n) \cap A$が存在する．このとき，各$n$に対して得られる$x_{n}$を並べることで，$A$の点列$(x_{n})$をとる．$A$は有界だから，ある$r > 0 $が存在して$A \subset U(0, r)$であるため，$(x_{n})$は$U(0, r)$の点列でもある．いま，任意の$\epsilon > 0$に対しある$n_{0} \in \mathbb{N}$が存在して$\epsilon > 1/n_{0}$となるから，任意の$n \in \mathbb{N}$に対し$n \ge n_{0}$ならば
+    \begin{equation}
+        |x - x_{n}| < \frac{1}{n} \le \frac{1}{n_{0}} < \epsilon
+    \end{equation}
+    を満たす．よって命題1.6.1より，$x \in \overline{U(0, r)}$となり，$A^{b} \subset \overline{U(0, r)}$を得る．ここで，
+    \begin{equation}
+        \overline{U(0, r)} = \{y \in \mathbb{R}^{n} \mid |y| \le r\} \subset \{y \in \mathbb{R}^{n} \mid |y|  < r + 1\} = U(0, r + 1)
+    \end{equation}
+    したがって，$A^{b} \subset U(0, r + 1)$であるから，$A^{b}$は有界である．
+\end{proof}
+
+\begin{proposition}
+    （定理4.9.7）
+    \begin{equation}
+        B^{\ast} \subset B \cup A^{b}
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    $z \in B^{\ast}$を任意にとる．$B^{\ast} = B \cup (B^{\ast} \setminus B)$であり，いま$x \notin B$とする．このとき$x \in \mathring{A}$と仮定すると，$x \in A \land x \notin B$より$f$は$x$で連続だから$f^{\ast}$も$x$で連続となり矛盾．$x \in A^{e}$と仮定すると，$x \notin A$であり，$f$は$A^{c}$上定数$0$で連続だから$x$でも連続となり矛盾．$\mathbb{R}^{n}$は$\mathring{A},\ A^{e},\ A^{b}$に直和分解されるから，$x \in A^{b}$となる．したがって，$x \in B \cup A^{b}$となる．
+\end{proof}
+
+\begin{proposition}
+    （定理4.9.7）$\mathring{A}$または$A$で$f$が連続ならば，
+    \begin{equation}
+        B \subset A^{b}
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    $B \not\subset A$と仮定する．このとき，
+    \begin{equation}
+        B \cap (A^{b})^{c} \neq \emptyset \Leftrightarrow B \cap (\mathring{A} \cup A^{e}) \neq \emptyset \Leftrightarrow (B \cap \mathring{A}) \cup (B \cap A^{e}) \neq \emptyset
+    \end{equation}
+    となる．$x \in B \cap \mathring{A}$と仮定する．このとき$x \in B$より$f$は$x$で不連続だが，$x \in \mathring{A}$より$f$は$x$で連続となり矛盾．次に，$x \in B \cap A^{e}$と仮定する．このとき$x \in A^{e} \subset A^{c}$より$x$は$f$の定義域に属さないから，$f$が$x$で連続であるか否かを調べることは不可能であるが，$x \in B$より$f$は$x$で不連続となるから矛盾．
+\end{proof}
+
+\begin{proposition}
+    定理9.8における$A$が閉集合であることの証明．直積距離空間$I \times \mathbb{R}$を意識して使うきっかけになった．
+\end{proposition}
+\begin{proof}
+    収束する$A$の任意の点列$(z_{m})$をとり，その極限を$z$とする．ここで，
+    \begin{gather}
+        \forall m \in \mathbb{N},\ z_{m} = (x_{m}, y_{m}),\ x_{m} \in I,\ y_{m} \in \mathbb{R} \\
+        z = (x, y),\ x \in I,\ y \in \mathbb{R}
+    \end{gather}
+    である．このとき，任意の$\epsilon > 0$に対しある$m_{0} \in \mathbb{N}$が存在して，任意の$m \in \mathbb{N}$に対して$m \ge m_{0}$ならば，
+    \begin{equation}
+        |x - x_{m}|,\ |y - y_{m}| \le \sqrt{|x_{m} - x|^{2} + |y_{m} - y|^{2}} = |z - z_{m}| < \epsilon
+    \end{equation}
+    が成り立つ．よって，
+    \begin{equation}
+        \lim_{m \to \infty} x_{m} = x,\ \lim_{m \to \infty} y_{m} = y
+    \end{equation}
+    となる．$I$は$\mathbb{R}^{n}$の閉区間，すなわち閉集合だから，命題1.7.1より$x \in I$となる．ここで，$\varphi, \psi$は$I$上連続だから，ある$\delta > 0$が存在して，$\delta$に対して$m_{1} \in \mathbb{N}$が存在して，任意の$m \in \mathbb{N}$に対して$m \ge m_{1}$ならば$|x - x_{m}| < \delta$となるから，$|\varphi(x) - \varphi(x_{m})|,\ |\psi(x) - \psi(x_{m})| < \epsilon$となる．これより，
+    \begin{equation}
+        \lim_{m \to \infty} \varphi(x_{m}) = \varphi(x),\ \lim_{m \to \infty} \psi(x_{m}) = \psi(x)
+    \end{equation}
+    を得る．ここで，任意の$m \in \mathbb{N}$に対し$\varphi(x_{m}) \le y_{m} \le \psi(x_{m})$であり，実数列$(\varphi(x_{m})),\ (y_{m}),\ (\psi(x_{m}))$はそれぞれ収束するから，定理1.2.6より$\varphi(x) \le y \le \psi(x)$となる．したがって，$x \in I$かつ$\varphi(x) \le y \le \psi(x)$であるから，$z = (x, y) \in A$である．よって命題1.7.1より，$A$は閉集合である．
+\end{proof}
+
+\begin{proposition}
+    \label{prop:BoundedClosedInterval_Hyperplane}
+    有界閉区間$I = [a_{1}, b_{1}] \times \cdots \times [a_{n}, b_{n}] \subset \mathbb{R}^{n}$に対し，$I$の境界$I^{b}$は$2n$個の超平面の有界部分集合からなる．
+\end{proposition}
+\begin{proof}
+    $I$は閉集合だから，$I^{b} = I \setminus \mathring{I}$である．よって，
+    \begin{align}
+        I^{b} & = I \setminus \mathring{I}                                                                                                                                                      \\
+              & = \{x \mid \forall i \in \{1, \cdots, n\}, a_{i} \le x_{i} \le b_{i}\} \cap \{x \mid \forall i \in \{1, \cdots, n\}, a_{i} < x_{i} < b_{i}\}^{c}                                \\
+              & = \{x \mid \forall i \in \{1, \cdots, n\}, a_{i} \le x_{i} \le b_{i}\} \cap \{x \mid \exists i_{0} \in \{1, \cdots, n\}, x_{i_{0}} \le a_{i_{0}} \lor b_{i_{0}} \le x_{i_{0}}\} \\
+              & = \{x \mid \exists i_{0} \{1, \cdots, n\}, x_{i_{0}} \in \{a_{i_{0}}, b_{i_{0}}\} \land \forall i \in \{1, \cdots, n\} \setminus \{i_{0}\}, a_{i} \le x_{i} \le b_{i}\}
+    \end{align}
+    となる．ここで，$i_{0}$は$n$次元有界閉区間のある一辺を一点に固定することを意味する．二つ以上の辺を一点に固定した場合は，一つの辺を一点に固定した場合に含まれるから，集合の条件式には表れていない．これより，超平面の有界部分集合として$i_{0}$が$n$通り，各$i_{0}$に対して$x_{i_{0}}$の固定点が$a_{i_{0}}, b_{i_{0}}$の2通り存在するから，全組み合わせは$2n$通りである．
+\end{proof}
+
+\begin{proposition}
+    \label{prop:4.9.2_graph_bounded}
+    $D$を$\mathbb{R}^{n}$の有界集合，$\varphi: D \to \mathbb{R}$を有界関数とする．この時，グラフ$\Gamma_{\varphi} = \{(x, \varphi(x)) \mid x \in D\}$も有界である．
+\end{proposition}
+\begin{proof}
+    $\varphi(D) \subset \mathbb{R}$は有界だから，
+    \begin{equation}
+        M = \sup_{x \in D} \varphi(x),\ m = \inf_{x \in D} \varphi(x)
+    \end{equation}
+    が存在する．よって，任意の$(x, y) \in \Gamma_{\varphi}$に対し$(x, y) \in D \times [m, M]$が成り立つ．ここで，$D, [m, M]$は有界だから，ある$\epsilon_{0}, \epsilon_{1} > 0$が存在して，$D \subset U(0, \epsilon_{0}),\ [m, M] \subset U(o, \epsilon_{1})$が成り立つ．よって，$|x|^{2} + |y|^{2} < \epsilon_{0}^{2} +\epsilon_{1}^{2}$となるから，$D \times [m, M] \subset U(0, \sqrt{\epsilon_{0}^{2} + \epsilon_{1}^{2}})$となる．よって$\Gamma_{\varphi} \subset D \times [m, M] \subset U(0, \sqrt{\epsilon_{0}^{2} + \epsilon_{1}^{2}})$となるから，$\Gamma_{\varphi}$は有界である．
+\end{proof}
+
+\begin{proposition}
+    任意の$m \in \mathbb{N}$に対し，$\{A_{k}\}_{k = 1}^{m}$を$\mathbb{R}^{n}$の有界集合族とする．この時，$\bigcup_{k = 1}^{m} A_{k}$も有界である．
+\end{proposition}
+\begin{proof}
+    任意の$k \in \{1, \cdots, m\}$に対し$A_{k}$は有界だから，ある$\epsilon_{k} > 0$が存在して$A_{k} \subset U(0, \epsilon_{k})$となる．ここで，$\epsilon = \max\{\epsilon_{k} \mid k \in \{1, \cdots, m\}\}$とする．任意の$x \in \bigcup_{k = 1}^{m} A_{k}$に対しある$k_{0} \in \{1, \cdots, m\}$が存在して$x \in A_{k_{0}}$であるから，$|x| < \epsilon_{k_{0}} \le \epsilon$より$x \in U(0, \epsilon)$が得られる．したがって，$\bigcup_{k = 1}^{m} A_{k} \subset U(0, \epsilon)$となるから$\bigcup_{k = 1}^{m} A_{k}$は有界である．
+\end{proof}
+
+\begin{proposition}
+    任意の$m \in \mathbb{N}$をとる．ここで，任意の$k \in \{1, \cdots, m\}$に対して$n_{k} \in \mathbb{N}$をとり，有界集合族$\{A_{k}\}_{k = 1}^{m}\ (A_{k} \subset \mathbb{R}^{n_{k}})$をつくる．この時，直積$\prod_{k = 1}^{m} A_{k}$は有界である．
+\end{proposition}
+\begin{proof}
+    任意の$(x_{1}, \cdots, x_{m}) \in \prod_{k = 1}^{m} A_{k}$に対し，ある$\epsilon_{k} > 0$が存在して$|x_{k}| < \epsilon_{k} \le \max \{\epsilon_{k} \mid k \in \{1, \cdots, ,m\}\} = \epsilon$となる．よって$\prod_{k = 1}^{m} A_{k} \subset U(0, \epsilon)$が成り立つ．
+\end{proof}
+
+\begin{proposition}
+    有界集合$A \subset \mathbb{R}^{n}$に対し，任意の$B \subset A$は有界である．
+\end{proposition}
+\begin{proof}
+    ある$\epsilon > 0$が存在して$B \subset A \subset U(0, \epsilon)$が成り立つ．
+\end{proof}
+
+\begin{proposition}
+    集合$A, B, C$をとり，$A \subset B$とする．この時$A \times C \subset B \times C$である．
+\end{proposition}
+\begin{proof}
+    任意の$(x, y) \in A \times C$に対し，$x \in A \subset B$より$(x, y) \in B \times C$となる．
+\end{proof}
+
+\begin{proposition}
+    集合族$\{A_{k}\}_{k = 1}^{m}\ (m \in \mathbb{N})$と集合$B$に対し，
+    \begin{equation}
+        \left(\bigcup_{k = 1}^{m} A_{k}\right) \times B = \bigcup_{k = 1}^{m} (A_{k} \times B)
+    \end{equation}
+    となる．
+\end{proposition}
+\begin{proof}
+    任意の$(x, y) \in \left(\bigcup_{k = 1}^{m} A_{k}\right) \times B$に対し，ある$k_{0} \in \{1, \cdots, m\}$が存在して$x \in A_{k_{0}}$だから$(x, y) \in A_{k_{0}} \times B \subset \bigcup_{k = 1}^{m} (A_{k} \times B)$．任意の$(x, y) \in \bigcup_{k = 1}^{m} (A_{k} \times B)$に対しある$k_{0} \in \{1, \cdots, m\}$が存在して$(x, y) \in A_{k_{0}} \times B \subset \left(\bigcup_{k = 1}^{m} A_{k}\right) \times B$．
+\end{proof}
+
+\begin{proposition}
+    \label{prop:BoudedClosedSet_Continuity_Limit}
+    $\mathbb{R}^{n}$の有界閉集合$A$上で定義された連続関数$f: A \to \mathbb{R}$について，$A$の任意の収束点列$(x_{k})$に対し
+    \begin{equation}
+        \lim_{k \to \infty} x_{k} = x \Rightarrow \lim_{k \to \infty} f(x_{k}) = f(x)
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    $A$は閉集合だから$x \in A$である．いま，$f$は$A$上連続だから，任意の$\epsilon > 0$に対しある$\delta > 0,\ k_{0} \in \mathbb{N}$が存在して，任意の$k \in \mathbb{N}$に対し$k \ge k_{0}$ならば$|x_{k} - x| < \delta$となるから，$|f(x_{k}) - f(x)| < \epsilon$となる．
+\end{proof}
+
+\begin{proposition}
+    \label{prop:BoundedClosedSet_Continuity_GraphIsClosed}
+    $\mathbb{R}^{n}$の有界閉集合$A$上で定義された連続関数$f: A \to \mathbb{R}$について，グラフ$\Gamma_{f} = \{(x, f(x)) \mid x \in A\}$は閉集合である．
+\end{proposition}
+\begin{proof}
+    $\Gamma_{f}$の任意の収束点列$((x_{k}, f(x_{k})))$をとり，その極限を$(x, y)$とする．任意の$\epsilon > 0$をとる．いま，ある$k_{0} \in \mathbb{N}$が存在して，任意の$k \in \mathbb{N}$に対し$k \ge k_{0}$ならば
+    \begin{align}
+        |x_{k} - x|,\ |f(x_{k})- y| \le \sqrt{|x_{k} - x|^{2} + |f(x_{k}) - y|^{2}} < \epsilon
+    \end{align}
+    となるから，$x_{k} \to x,\ f(x_{k}) \to y\ (k \to \infty)$である．ここで，$(x_{k})$は閉集合$A$の収束点列であるから，$x \in A$である．さらに$f$は$A$上連続だから，命題\ref{prop:BoudedClosedSet_Continuity_Limit}より$f(x_{k}) \to f(x)\ (k \to \infty)$であり，極限は一意的であるから$y = f(x)$となる．したがって，$(x, y) = (x, f(x)) \in \Gamma_{f}$となるから，$\Gamma_{f}$は閉集合である．
+\end{proof}
+
+\begin{proposition}
+    定理9.8
+\end{proposition}
+\begin{proof}
+    \begin{align}
+        S & = \{(x, y) \mid x \in I^{b},\ \psi(x) \le y \le \varphi(x)\} \\
+          & = I^{b} \times [\psi(x), \varphi(x)]
+    \end{align}
+    であり，命題\ref{prop:BoundedClosedInterval_Hyperplane}より$I^{b}$は$\mathbb{R}^{n}$における$2n$個の超平面の有界部分集合の和集合であったから，$I^{b} \times [\psi(x), \varphi(x)]$は$\mathbb{R}^{n + 1}$における$2n$個の超平面の有界部分集合の和集合である．
+\end{proof}
+
+\begin{proposition}
+    定理9.8 系2（定理9.8と共通した証明方法が多数存在）
+\end{proposition}
+\begin{proof}
+    $\varphi^{\ast}$は定理9.8の仮定を満たすから，任意の$\epsilon > 0$に対しある$\varDelta$が存在して，
+    \begin{gather}
+        \Gamma_{\varphi} \subset \Gamma_{\varphi^{\ast}} \subset \bigcup_{k \in K(\varDelta)} \left(I_{k} \times [m_{k}(\varphi^{\ast}), M_{k}(\varphi^{\ast})]\right) \\
+        \sum_{k \in K(\varDelta)} v\left(I_{k} \times [m_{k}(\varphi^{\ast}), M_{k}(\varphi^{\ast})]\right) < \epsilon
+    \end{gather}
+    となる．これは定理9.8の(1)における証明を$\varphi^{\ast}$に対して適用することで得られた．ここで，
+    \begin{equation}
+        m_{k}(\varphi^{\ast}) = \inf_{x \in I_{k}} \varphi(x),\ M_{k}(\varphi^{\ast}) = \sup_{x \in I_{k}} \varphi(x)
+    \end{equation}
+    である．$\Gamma_{\varphi}$は命題\ref{prop:4.9.2_graph_bounded}より有界だから，命題4.9.1より$\Gamma_{\varphi}$は体積0である．$\Gamma_{\psi}$も同様にして，体積0である．
+
+    $v_{n + 1}(S) = 0$は示せず．$v_{n}(D^{b}) = 0$との関連性を見出せなかった．
+
+    $\Gamma_{\varphi},\ \Gamma_{\psi}$は命題\ref{prop:BoundedClosedSet_Continuity_GraphIsClosed}より閉集合である．また，$S$の任意の収束点列$((x_{k}, y_{k}))$をとり，その極限を$(x, y)$とする．$(x_{k})$は$D^{b}$の点列であり，$x_{k} \to x\ (k \to \infty)$かつ$D^{b}$は閉集合だから$x \in D^{b}$である．また，命題\ref{prop:BoudedClosedSet_Continuity_Limit}より$\varphi(x_{k}) \to \varphi(x),\ \psi(x_{k}) \to \psi(x)\ (k \to \infty)$である．いま，任意の$k \in \mathbb{N}$に対し$\psi(x_{k}) \le y_{k} \le \varphi(x_{k})$であるから，定理1.2.6より$\psi(x) \le y \le \varphi(x)$が成り立つ．よって，$(x, y) \in S$となるから$S$は閉集合である．したがって，$B = \Gamma_{\varphi} \cup \Gamma_{\psi} \cup S$も閉集合である．
+
+    次に$B \subset A^{b}$を示すため，任意の$(x, y) \in B$をとる．まず，$(x, y) \in \Gamma_{\varphi}$とする．この時$x \in D$かつ$y = \varphi(x)$より$(x, y) \in A$だから，任意の$\epsilon > 0$に対し$U((x, y), \epsilon) \cap A \neq \emptyset$となる．また，$(x, y + \epsilon/2) \in U((x, y), \epsilon) \cap A^{c}$より$U((x, y), \epsilon) \cap A^{c} \neq \emptyset$である．よって$(x, y) \in A^{b}$となる．次に，$(x, y) \in \Gamma_{\psi}$とする．この時$x \in D$かつ$y = \psi(x)$より$(x, y) \in A$だから，任意の$\epsilon > 0$に対し$U((x, y), \epsilon) \cap A \neq \emptyset$となる．また，$(x, y - \epsilon / 2) \in U((x, y), \epsilon) \cap A^{c}$より$U((x, y), \epsilon) \cap A^{c} \neq \emptyset$である．よって$(x, y) \in A^{b}$となる．最後に，$(x, y) \in S$とする．この時$x \in D^{b} \subset D$かつ$\psi(x) \le y \le \varphi(x)$より$(x, y) \in A$だから，任意の$\epsilon > 0$に対し$U((x, y), \epsilon) \cap A \neq \emptyset$となる．また，$x \in D^{b}$より$U(x, \epsilon) \cap D^{c} \neq \emptyset$だから，ある$x' \in U(x, \epsilon) \cap D^{c}$が存在する．この時$(x', y) \in A^{c}$かつ
+    \begin{equation}
+        |(x, y) - (x', y)| = \sqrt{|x - x'|^{2} + |y - y|^{2}} = |x - x'| < \epsilon
+    \end{equation}
+    より$(x', y) \in U((x, y), \epsilon)$である．よって$U((x, y), \epsilon) \cap A^{c} \neq \emptyset$となるから，$(x, y) \in A^{b}$である．以上より，$B \subset A^{b}$が示された．
+
+    次に，$A - B \subset \mathring{A}$を示すため，任意の$(x, y) \in A - B$をとる．
+    \begin{equation}
+        A - B = A - (\Gamma_{\varphi} \cup \Gamma_{\psi} \cup S) = A \cap \Gamma_{\varphi}^{c} \cap \Gamma_{\psi}^{c} \cap S^{c}
+    \end{equation}
+    より，
+    \begin{gather}
+        x \in I \land x \notin D^{b} \Leftrightarrow x \in \mathring{D} \\
+        \psi(x) \le y \le \varphi(x) \land y \neq \varphi(x) \land y \neq \psi(x) \Leftrightarrow \psi(x) < y < \varphi(x)
+    \end{gather}
+    を得る．$x \in D^{b}$より，ある$\epsilon_{1} > 0$が存在して$U(x, \epsilon_{1}) \subset D$となる．一方$y \in (\psi(x), \varphi(x))$より，ある$\epsilon_{2} > 0$が存在して$U(y, \epsilon_{2}) \subset [\psi(x), \varphi(x)]$となる．ここで，$\epsilon_{3} = \min\{\epsilon_{1}, \epsilon_{2}\}$とすると，任意の$(x', y') \in U((x, y), \epsilon_{3})$に対し
+    \begin{equation}
+        |x - x'|, |y - y'| \le \sqrt{|x - x'|^{2} + |y - y'|^{2}} < \epsilon_{3} \le \epsilon_{1}, \epsilon_{2}
+    \end{equation}
+    より，$x' \in D,\ y' \in [\psi(x), \varphi(x)]$となる．よって$(x', y') \in A$となるから，$(x, y) \in \mathring{A}$である．よって，$A - B \subset \mathring{A}$が示された．
+
+    ここで，$B \subset A^{b}$だから$B^{c} \supset (A^{b})^{c} = \mathring{A} \cup A^{e} \supset \mathring{A}$である．よって，$\mathring{A} \cap B^{c} = \mathring{A}$である．いま$A - B \subset \mathring{A}$だから，
+    \begin{equation}
+        A - B = (\mathring{A} \cup A^{b}) \cap B^{c} = \mathring{A} \cup (A^{b} \cap B^{c}) \subset \mathring{A}
+    \end{equation}
+    となる．$\mathring{A} \cup (A^{b} \cap B^{c}) \supset \mathring{A}$でもあるから$\mathring{A} \cup (A^{b} \cap B^{c}) = \mathring{A}$，すなわち$A^{b} \cap B^{c} = \emptyset$を得る．よって$A^{b} \subset B$となり，$B = A^{b}$が示された．
+
+    3）の証明において，
+    \begin{equation}
+        f^{\ast}(x, y) =
+        \begin{cases}
+            f(x, y) & ((x, y) \in A)    \\
+            0       & ((x, y) \notin A)
+        \end{cases}
+    \end{equation}
+    である．$x \in D$の時，$y \in [\psi^{\ast}(x), \varphi^{\ast}(x)] = [\psi(x), \varphi(x)]$ならば$(x, y) \in A$より$f^{\ast x}(y) = f^{\ast}(x, y) = f(x, y) = f^{x}(y)$であり，$f^{x}$は$[\psi(x), \varphi(x)]$上可積分であるから$f^{\ast x}$は$[\psi^{\ast}(x), \varphi^{\ast}(x)]$上可積分である．一方，$y \in [m, \psi^{\ast}(x))$または$y \in (\varphi^{\ast}(x), M]$ならば$(x, y) \notin A$より$f^{\ast x}(y) = 0$である．ここで，$v(\{\psi^{\ast}(x)\}) = v(\{\varphi^{\ast}(x)\}) = 0$だから，命題4.9.2.3）より$\{\psi^{\ast}(x)\},\ \{\varphi^{\ast}(x)\}$は零集合である．よって，$f^{\ast x}$は$[m, \psi^{\ast}(x)]$および$[\varphi^{\ast}(x), M]$上でほとんど至る所連続だから，定理4.9.7より$f^{\ast x}$は$[m, \psi^{\ast}(x)]$および$[\varphi^{\ast}(x), M]$上可積分である．よって定理4.3.8より$f^{\ast x}$は$[m, M]$上可積分で，
+    \begin{align}
+        \int_{m}^{M} f^{\ast x}(y) dy & = \int_{m}^{\psi^{\ast}(x)} f^{\ast x}(y) dy + \int_{\psi^{\ast}(x)}^{\varphi^{\ast}(x)} f^{\ast x}(y) dy + \int_{\varphi^{\ast}(x)}^{M} f^{\ast x}(y) dy \\
+                                      & = \int_{\psi^{\ast}(x)}^{\varphi^{\ast}(x)} f^{\ast x}(y) dy = \int_{\psi(x)}^{\varphi(x)} f(x, y) dy
+    \end{align}
+    となる．ここで，命題\ref{prop:BoundedClosedInterval_BoundedFunction_AlmostEveryWhere0_Integral}を用いた．次に，$x \notin D$とする．この時任意の$y \in [m, M]$に対し$(x, y) \notin A$だから，$f^{\ast x}(y) = 0$である．よって，$f^{\ast x}$は$[m, M]$上可積分であり，
+    \begin{equation}
+        \int_{m}^{M} f^{\ast x}(y) dy = 0
+    \end{equation}
+    となる．以上のことから，
+    \begin{equation}
+        \int_{m}^{M} f^{\ast x}(y) =
+        \begin{cases}
+            \int_{\psi(x)}^{\varphi(x)} f(x, y) dy & (x \in D)    \\
+            0                                      & (x \notin D)
+        \end{cases}
+    \end{equation}
+    を得る．ここで，$f^{\ast}$は$J = I \times [m, M]$上可積分であり，任意の$x \in I$に対し$f^{\ast x}$は$[m, M]$上可積分であるから，定理4.7.1と有界集合$D$上の積分の定義より
+    \begin{equation}
+        \int_{J} f^{\ast} = \int_{I} \left(\int_{m}^{M} f^{\ast x}(y) dy\right)dx = \int_{D} \left(\int_{\psi(x)}^{\varphi(x)} f(x, y) dy\right)
+    \end{equation}
+    となる．$f = 1$とすれば，
+    \begin{equation}
+        v(A) = \int_{D} (\varphi(x) - \psi(x)) dx
+    \end{equation}
+    となる．
+\end{proof}
+
+\begin{proposition}
+    （定理9.10）$A_{i}$が$A_{i} \cap I_{k}' \neq \emptyset$を満たすならば，$A_{i} \subset I_{k}$となる．
+\end{proposition}
+\begin{proof}
+    任意の$x \in A_{i}$をとる．$A_{i} \cap I_{k}' \neq \emptyset$より$x \in I_{k}' \lor x \notin I_{k}'$である．$x \in I_{k}'$ならば$I_{k}' \subset I_{k}$より$x \in I_{k}$となるから，$x \notin I_{k}'$とする．ここで，
+    \begin{equation}
+        J = \{j \in \{1, \cdots, n\} \mid x_{j} < a_{j} + \delta \lor b_{j} - \delta < x_{j}\}
+    \end{equation}
+    とする．ただし，
+    \begin{align}
+        I_{k}  & = [a_{1}, b_{1}] \times \cdots \times [a_{n}, b_{n}]                                     \\
+        I_{k}' & = [a_{1} + \delta, b_{1} - \delta] \times \cdots \times [a_{n} + \delta, b_{n} - \delta]
+    \end{align}
+    とした．ここで，任意の$j_{0} \in J$をとる．いま，$A_{i} \cap I_{k}' \neq \emptyset$よりある$y \in A_{i} \cap I_{k}'$が存在する．
+
+    $x_{j_{0}} < a_{j_{0}} + \delta$とし，$x_{j_{0}} < a_{j_{0}}$が成り立つと仮定する．この時，$a_{j_{0}} + \delta \le y_{j_{0}}$であるから，
+    \begin{equation}
+        x_{j_{0}} - y_{j_{0}} < a_{j_{0}} - (a_{j_{0}} + \delta) =  -\delta < 0
+    \end{equation}
+    となる．これより$|x_{j_{0}} - y_{j_{0}}| > \delta$であるから，
+    \begin{equation}
+        |x - y| = \sqrt{\sum_{j = 1}^{n} (x_{j} - y_{j})^{2}} \ge |x_{j_{0}} - y_{j_{0}}| > \delta
+    \end{equation}
+    となり，
+    \begin{equation}
+        |x - y| \le d(A_{i}) \le d(\varDelta) < \delta
+    \end{equation}
+    であることに矛盾．よって$a_{j_{0}} \le x_{j_{0}} < a_{j_{0}} + \delta$である．
+
+    次に，$b_{j_{0}} - \delta < x_{j_{0}}$とし，$b_{j_{0}} < x_{j_{0}}$が成り立つと仮定する．この時，$y_{j_{0}} \le b_{j_{0}} - \delta$であるから，
+    \begin{equation}
+        x_{j_{0}} - y_{j_{0}} > b_{j_{0}} - (b_{j_{0}} - \delta) =  \delta > 0
+    \end{equation}
+    となる．これより$|x_{j_{0}} - y_{j_{0}}| > \delta$であるから，
+    \begin{equation}
+        |x - y| = \sqrt{\sum_{j = 1}^{n} (x_{j} - y_{j})^{2}} \ge |x_{j_{0}} - y_{j_{0}}| > \delta
+    \end{equation}
+    となり同様に矛盾．よって$b_{j_{0}} - \delta < x_{j_{0}} \le b_{j_{0}}$である．
+
+    したがって，
+    \begin{equation}
+        a_{j_{0}} \le x_{j_{0}} < a_{j_{0}} + \delta \lor b_{j_{0}} - \delta < x_{j_{0}} \le b_{j_{0}}
+    \end{equation}
+    を満たすから，$x \in I_{k} \setminus I_{k}'$である．
+\end{proof}
+
+\begin{proposition}
+    （定理9.10）（9.25）が成り立つ．
+\end{proposition}
+\begin{proof}
+    $M_{i} = \sup_{x \in A_{i}} f(x),\ m_{i} = \inf_{x \in A_{i}} f(x),\ M_{k} = \sup_{x \in I_{k}} f^{\ast}(x),\ m_{k} = \inf_{x \in I_{k}} f^{\ast}(x)$で，$A_{i} \subset I_{k}$より$M_{i} \le M_{k},\ m_{k} \le m_{i}$だから，
+    \begin{equation}
+        M_{i} - m_{i} \le M_{k} - m_{k} = a(f^{\ast}, I_{k})
+    \end{equation}
+    が成り立つ．よって，
+    \begin{equation}
+        \sum (M_{i} - m_{i})v(A_{i}) \le \sum a(f^{\ast}, I_{k})v(A_{i}) = a(f^{\ast}, I_{k})\sum v(A_{i})
+    \end{equation}
+    となる．ここで，定理4.8.6.2）より$\bigcup A_{i}$も体積確定で，定理4.8.6.3）と定理4.8.3.2）より
+    \begin{equation}
+        \sum {v(A_{i})} = v\left(\bigcup A_{i}\right) \le v(I_{k})
+    \end{equation}
+    となるから，
+    \begin{equation}
+        \sum (M_{i} - m_{i})v(A_{i}) \le a(f^{\ast}, I_{k})\sum v(a_{i}) \le a(f^{\ast}, I_{k})v(I_{k})
+    \end{equation}
+    を得る．
+
+    ここで，任意の$k \in K(D)$に対し
+    \begin{equation}
+        L_{k} = \{i \in L \mid A_{i} \cap I_{k}' \neq \emptyset\}
+    \end{equation}
+    とすると，$\bigcup_{k \in K(D)} L_{k} = L$が成り立つ．よって，
+    \begin{equation}
+        \sum_{k \in K(D)} a(f^{\ast}, I_{k})v(I_{k}) \ge \sum_{k \in K(D)} \sum_{i \in L_{k}} (M_{i} - m_{i})v(A_{i}) \ge \sum_{i \in L} (M_{i} - m_{i})v(A_{i})
+    \end{equation}
+    となる．
+\end{proof}
+
+\begin{proposition}
+    （定理9.10）
+    \begin{equation}
+        \sum_{i \in M} (M_{i} - m_{i})v(A_{i}) \le a(f, A)\sum_{k \in K(\varDelta)} \left(v(I_{k}) - v(I_{k}')\right) \le \epsilon a(f, A)
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    まず
+    \begin{equation}
+        \sum_{i \in M} (M_{i} - m_{i})v(A_{i}) = a(f, A)\sum_{i \in M}v(A_{i}) = a(f, A)v(\bigcup_{i \in M} A_{i})
+    \end{equation}
+    である．次に，任意の$k \in K(D)$に対し$I_{k},\ I_{k}'$は有界閉区間であり体積確定だから，定理4.8.6より$I_{k} - I_{k}',\ \bigcup_{i \in M} \bigcup_{k \in K(D)} (I_{k} - I_{k}')$は体積確定である．あとは，$\bigcup_{i \in M} A_{i} \subset \bigcup_{i \in M} \bigcup_{k \in K(D)} (I_{k} - I_{k}')$であるから定理4.8.3.2）も使えることに注意して，
+    \begin{align}
+        v\left(\bigcup_{i \in M} A_{i}\right) & \le v\left(\bigcup_{i \in M} \bigcup_{k \in K(D)} (I_{k} - I_{k}')\right) \\
+                                              & = v\left(\bigcup_{k \in K(D)} (I_{k} - I_{k}')\right)                     \\
+                                              & \le \sum_{k \in K(D)} v(I_{k} - I_{k}')                                   \\
+                                              & = \sum_{k \in K(D)} (v(I_{k}) - v(I_{k} \cap I_{k}'))                     \\
+                                              & = \sum_{k \in K(D)} (v(I_{k}) - v(I_{k}'))
+    \end{align}
+    が成り立つことを用いれば良い．
+\end{proof}
+
+\subsection{極座標への変換}
+\begin{proposition}
+    （定理10.1 系1）第3の同値
+\end{proposition}
+\begin{proof}
+    （十分性）：$\mathring{I}$は$I$に含まれる体積確定集合だから，命題4.8.2.1より$(f^{\ast} \circ \Phi)r$は$\mathring{I}$上可積分である．
+
+    （必要性）：$(f^{\ast} \circ \Phi)r$は$\mathring{I}$上可積分で，定理4.9.6より$v(I^{b}) = 0$だから命題4.8.4より$(f^{\ast} \circ \Phi)r$は$I^{b}$上可積分である．よって，定理4.8.5.1より$(f^{\ast} \circ \Phi)r$は$I$上可積分である．
+\end{proof}
+
+\section{級数}
+\end{document}

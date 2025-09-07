@@ -1,0 +1,213 @@
+\documentclass[12pt]{jarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[top=30truemm, bottom=30truemm, left=20truemm, right=20truemm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+\usepackage{bm}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx]{color}
+\usepackage[subrefformat=parens]{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tocloft}
+\usepackage{enumerate}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsthm}
+\usepackage{physics}
+\usepackage{mathrsfs}
+
+\numberwithin{equation}{section}    % 数式番号にセクション番号をつける
+\numberwithin{figure}{section}      % 図番号にセクション
+\numberwithin{table}{section}      % 図番号にセクション
+
+% \renewcommand{\figurename}{Fig.}    % 図 -> Fig.
+% \renewcommand{\tablename}{Table }   % 表 -> Table
+
+\renewcommand{\baselinestretch}{1.1}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+
+\newlength{\figcaptionskip}
+\setlength{\figcaptionskip}{5pt} % 図のキャプション間隔
+\newlength{\tabcaptionskip}
+\setlength{\tabcaptionskip}{-5pt} % 表のキャプション間隔
+\captionsetup[figure]{skip=\figcaptionskip}
+\captionsetup[table]{skip=\tabcaptionskip}
+
+\setlist[enumerate]{topsep=5pt, partopsep=5pt, itemsep=0pt, parsep=0pt}
+\setlength{\topsep}{5pt}
+\setlength{\partopsep}{5pt}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+
+\begin{document}
+\section{整数}
+\subsection{集合}
+\subsection{数学的帰納法と除法の定理}
+\subsection{最大公約数}
+\begin{proposition}
+    補題A
+\end{proposition}
+\begin{proof}
+    数学的帰納法で示す．
+
+    $n = 3$とする．$\gcd(a_{1}, a_{2}) = d_{2}$より，ある$p_{1}, p_{2} \in \mathbb{Z}$が存在して$a_{1} = d_{2}p_{1},\ a_{2} = d_{2}p_{2}$となる．次に，$\gcd(d_{2}, a_{3}) = d_{3}$より，ある$q_{2}, p_{3} \in \mathbb{Z}$が存在して，$d_{2} = d_{3}q_{2},\ a_{3} = d_{3}p_{3}$となる．よって，$a_{1} = d_{3}q_{2}p_{1},\ a_{2} = d_{3}q_{2}p_{2}$を得る．$q_{2}p_{1},q_{2}p_{2} \in \mathbb{Z}$より，$d_{3}|a_{1}, d_{3}|a_{2}, d_{3}|a_{3}$となる．次に，$a_{1}, a_{2}, a_{3}$の任意の公約数$e$をとる．このとき$e$は$a_{1}, a_{2}$の公約数であるから，$e|d_{2}$となる．よって$e$は$d_{2}, a_{3}$の公約数であるから，$e|d_{3}$を得る．よって，$d_{3} = \gcd(a_{1}, a_{2}, a_{3})$である．
+
+    次に，$n > 3$として$n - 1$まで補題Aの主張が成り立つと仮定する．いま$d_{n - 1} = \gcd(a_{1}, \cdots, a_{n - 1})$であるから，任意の$i \in \{1, \cdots, n - 1\}$に対しある$p_{i} \in \mathbb{Z}$が存在して，$a_{i} = d_{n - 1}p_{i}$となる．また，$d_{n} = \gcd(d_{n - 1}, a_{n})$だから，ある$q_{n - 1}, p_{n} \in \mathbb{Z}$が存在して$d_{n - 1} = d_{n}q_{n - 1}, a_{n} = d_{n}p_{n}$となる．これより，$a_{i} = d_{n}q_{n - 1}p_{i}$となり，$q_{n - 1}p_{i} \in \mathbb{Z}$であるから，$d_{n}|a_{i}$である．よって，$d_{n}$は$a_{1}, \cdots, a_{n}$の公約数である．次に，$a_{1}, \cdots, a_{n}$の公約数$e$を任意にとる．$e$は$a_{1}, \cdots, a_{n - 1}$の公約数であるから$e|d_{n - 1}$であり，これより$e$は$d_{n - 1}, a_{n}$の公約数であるから$e|d_{n}$である．したがって，$d_{n} = \gcd(a_{1}, \cdots, a_{n})$である．
+\end{proof}
+
+\begin{proposition}
+    定理4の系
+\end{proposition}
+\begin{proof}
+    $\gcd(a, bc) = d$とする．$d|a$よりある$q_{0} \in \mathbb{Z}$が存在して$a = dq_{0}$となる．いま$\gcd(a, b) = 1$であるから，$(dq_{0}, b) = 1$を得る．ここで，$d,b$の任意の公約数$e$に対し，ある$q_{1} \in \mathbb{Z}$が存在して$d = eq_{1}$となるから，両辺に$q_{0}$をかけて$dq_{0} = eq_{1}q_{0}$を得る．これより，$e$は$dq_{0}$の約数だとわかる．よって，$e$は$dq_{0} = a,b$の公約数だから，$\gcd(a, b) = 1$の約数である．したがって，$\gcd(d, b) = 1$である（1は$d, b$の公約数であるため）．
+
+    $\gcd(d, b) = 1$かつ$d|bc$であるから，定理4より$d|c$である．したがって$d$は$a, c$の公約数となるが，$\gcd(a, c) = 1$より$d$は1の約数である．$d = \gcd(a, bc) > 0$であったから，$d = 1$となる．
+\end{proof}
+
+\subsection{最小公倍数}
+\begin{proposition}
+    例4の分配法則のやつ
+\end{proposition}
+\begin{proof}
+    $k$についての数学的帰納法により示す．
+
+    $k = 1$とすると，
+    \begin{equation}
+        \sum_{\beta_{1} = 0}^{\alpha_{1}} p_{1}^{\beta_{1}} = \sum_{\beta_{1} = 0}^{\alpha_{1}} p_{1}^{\beta_{1}}
+    \end{equation}
+    となり成り立つ．
+
+    $k > 1$として，$k - 1$まで成り立つと仮定する．このとき，
+    \begin{align}
+        \left(\sum_{\beta_{1} = 0}^{\alpha_{1}} p_{1}^{\beta_{1}}\right) \cdots \left(\sum_{\beta_{k - 1} = 0}^{\alpha_{k - 1}} p_{k - 1}^{\beta_{k - 1}}\right) \left(\sum_{\beta_{k} = 0}^{\alpha_{k}} p_{k}^{\beta_{k}}\right) & = \left(\sum_{\beta_{1} = 0}^{\alpha_{1}} \cdots \sum_{\beta_{k - 1} = 0}^{\alpha_{k - 1}} p_{1}^{\beta_{1}} \cdots p_{k - 1}^{\beta_{k - 1}}\right) \left(\sum_{\beta_{k} = 0}^{\alpha_{k}} p_{k}^{\beta_{k}}\right) \\
+                                                                                                                                                                                                                                  & = \sum_{\beta_{k} = 0}^{\alpha_{k}} \left(\sum_{\beta_{1} = 0}^{\alpha_{1}} \cdots \sum_{\beta_{k - 1} = 0}^{\alpha_{k - 1}} p_{1}^{\beta_{1}} \cdots p_{k - 1}^{\beta_{k - 1}}\right)p_{k}^{\beta_{k}}               \\
+                                                                                                                                                                                                                                  & = \sum_{\beta_{1} = 0}^{\alpha_{1}} \cdots \sum_{\beta_{k} = 0}^{\alpha_{k}} p_{1}^{\beta_{1}} \cdots p_{k}^{\beta_{k}}
+    \end{align}
+    となる．
+
+    よって，任意の$k \in \mathbb{N} \setminus \{0\}$に対して成り立つ．
+\end{proof}
+
+\begin{proposition}
+    \label{prop:mutuallyPrime_divisor}
+    問題3
+\end{proposition}
+\begin{proof}
+    $a|m$，$b|m$よりある$q_{1}, q_{2} \in \mathbb{Z}$が存在して$m = aq_{1} = bq_{2}$となる．$\gcd(a, b) = 1$かつ$a|bq_{2}$であるから，定理4より$a|q_{2}$である．よってある$q_{3} \in \mathbb{Z}$が存在して$q_{2} = aq_{3}$となるから，$m = baq_{3}$である．よって，$ab|m$である．
+\end{proof}
+
+\begin{proposition}
+    \label{prop:finite_mutuallyPrime_lcm}
+    問題2
+\end{proposition}
+\begin{proposition}
+    数学的帰納法により示す．
+
+    $n = 2$とする．$m = m_{1}m_{2}$とすると，$m = m_{1}m_{2} = m_{2}m_{1}$より$m$は$m_{1},m_{2}$の公倍数である．ここで，$m_{1},m_{2}$の任意の公倍数$m'$をとる．この時$\gcd(m_{1}, m_{2}) = 1$であるから定理4より$m|m'$となる．よって$m$は$m_{1},m_{2}$の最小公倍数である．
+
+    $n > 2$とし，$n - 1$まで命題が正しいと仮定する．$m = \prod_{i = 1}^{n}m_{i}$とすると，任意の$i \in \{1, \cdots, n\}$に対し$m = m_{i} \cdot \prod_{j \neq i}m_{j}$であるから，$m_{i}|m$である．ここで，$m_{1}, \cdots, m_{n}$の任意の公倍数$m'$をとる．$\prod_{i = 1}^{n - 1}m_{i}$は$m_{1}, \cdots, m_{n - 1}$の最小公倍数だから，$\prod_{i = 1}^{n - 1}m_{i}|m'$である．さらに，$\gcd(\prod_{i = 1}^{n - 1}m_{i}, a_{n}) = 1$であるから，$m|m'$が成り立つ．よって，$m$は$m_{1}, \cdots, m_{n}$の最小公倍数である．
+\end{proposition}
+
+\subsection{素数，素因数分解}
+\subsection{同値関係，合同式}
+\begin{proposition}
+    $m$個の整数$x_{1}, \cdots, x_{m}$が法$m$に関する完全剰余系であるためには，それらのうちのどの2つも$m$を法として合同でないことが必要十分である．
+\end{proposition}
+\begin{proof}
+    まず必要性を示す。$x_1, \dots, x_m$ が法 $m$ に関する完全剰余系であるとする。
+    完全剰余系の定義より、各 $x_i$ は異なる剰余類に属する。したがって、もしある $i \neq j$ に対して
+    \[
+        x_i \equiv x_j \pmod{m}
+    \]
+    が成り立つとすると、$x_i$ と $x_j$ は同じ剰余類に属することになり、完全剰余系の定義に矛盾する。
+    よって、$x_1, \dots, x_m$ の任意の 2 つは $m$ を法として合同でない。
+
+    次に十分性を示す。$x_1, \dots, x_m$ がどの 2 つも $m$ を法として合同でないとする。
+    法 $m$ における異なる剰余類はちょうど $m$ 個であり、$x_1, \dots, x_m$ も $m$ 個の異なる剰余類をとるので、
+    これらは $m$ 個の異なる剰余類をすべて代表することになる。よって $x_1, \dots, x_m$ は完全剰余系をなす。
+\end{proof}
+
+\subsection{1次の合同式}
+\begin{proposition}
+    $b, m$が奇数ならば，$b \pm m$のいずれか一方は4で割り切れる．
+\end{proposition}
+\begin{proof}
+    $b \equiv 1 \pmod{2},\ m \equiv 1 \pmod{2}$より，ある$p, q \in \mathbb{Z}$が存在して，$b - 1 = 2p,\ m - 1 = 2q$となる．この時，
+    \begin{align}
+        b + m & = (2p + 1) + (2q + 1) = 2(p + q + 1) \\
+        b - m & = (2p + 1) - (2q + 1) = 2(p - q)
+    \end{align}
+    である．ここで，$p - q$が2で割り切れるとすると，ある$n_{0} \in \mathbb{Z}$が存在して
+    \begin{equation}
+        b - m = 2(p - q) = 2 \cdot 2n_{0} = 4n_{0}
+    \end{equation}
+    となるため，$b - m$は4で割り切れる．一方，$p - q$が2で割り切れないとすると，ある$n_{1} \in \mathbb{Z}$が存在して$p - q - 1 = 2n_{1}$となる．これより，
+    \begin{eqnarray}
+        b + m = 2(p + q + 1) = 2(q + 1 + 2n_{1} + q + 1) = 4(q + n_{1} + 1)
+    \end{eqnarray}
+    となるから，$b + m$は4で割り切れる．
+\end{proof}
+
+\subsection{2つの整数論的関数}
+\begin{proposition}
+    $p$を素数とし，$\alpha$を1以上の整数とする．この時，任意の$x \in \{1, \cdots, p^{\alpha}\}$に対し，
+    \begin{equation}
+        \gcd(p^{\alpha}, x) \neq 1 \Leftrightarrow \gcd(p, x) \neq 1
+    \end{equation}
+    となる．
+\end{proposition}
+\begin{proof}
+    （$\Rightarrow$）$p^{\alpha}$の正の約数の全体は$1, p, \cdots, p^{\alpha}$である．よって，$\gcd(p^{\alpha}, x) \neq 1$ならばある$\beta \in \{1, \cdots, \alpha\}$が存在して，$p^{\beta}|x$である．$\beta = 1$ならば，$p|x$より$\gcd(p, x) \neq 1$である．一方$\beta > 1$ならば，ある$q \in \mathbb{Z}$が存在して$x = p^{\beta}q = pp^{\beta - 1}q$より$p|x$となるから$\gcd(p, x) \neq 1$である．
+
+    （$\Leftarrow$）$p$の正の約数は$1, p$のみであるから，$(p, x) = p$となる．よって$p|x$であるから$(p^{\alpha}, x) \neq 1$となる．
+\end{proof}
+
+\begin{proposition}
+    $p$を素数，$\alpha$を1以上の整数とする．この時，$1, \cdots, p^{\alpha}$のうちで$p$の倍数は$p^{\alpha} - 1$個存在する．
+\end{proposition}
+\begin{proof}
+    任意の$p$の倍数$q \in \{1, \cdots, p^{\alpha}\}$に対しある$k \in \mathbb{Z}$が存在して，$q = kp$となる．ここで，$q \le p^{\alpha}$より$k$は$1, \cdots, p^{\alpha - 1}$のいずれかである．よって$1, \cdots, p^{\alpha}$のうちに$p$の倍数は$p^{\alpha - 1}$個存在する．
+\end{proof}
+
+\begin{proposition}
+    $m, n \in \mathbb{Z}$とし，$\gcd(m, n) = 1$を満たすとする．この時，法$mn$に関する完全剰余系の元$z$に対し，
+    \begin{equation}
+        \gcd(z, mn) = 1 \Leftrightarrow \gcd(z, m) = 1 \land \gcd(z, n) = 1
+    \end{equation}
+    となる．
+\end{proposition}
+\begin{proof}
+    $m = m_{1}^{\alpha_{1}} \cdot \cdots \cdot m_{k}^{\alpha_{k}},\ n = n_{1}^{\beta_{1}} \cdot \cdots \cdot n_{l}^{\beta_{l}}$と標準分解する．$(m, n) = 1$より，$m_{1}, \cdots, m_{k}, n_{1}, \cdots, n_{l}$は全て異なる．$(z, mn) = 1$ならば，$z$は$m, n$の任意の素因数で割り切れない．よって$(z, m) = 1$，$(z, n) = 1$である．逆は定理4の系から明らか．
+\end{proof}
+
+\begin{proposition}
+    $m, n \in \mathbb{Z}$とし，$\gcd(m, n) = 1$を満たすとする．また，$S, T, U$をそれぞれ任意に与えられた法$m, n, mn$に関する完全剰余系とする．任意の$z \in U$に対しある$x \in S,\ y \in T$がただ一つ存在して$z \equiv x \pmod m,\ z \equiv y \pmod n$となる．逆に，任意の$(x, y) \in S \times T$に対しある$z \in U$がただ一つ存在して$z \equiv x \pmod m\ z \equiv y \pmod n$となる．ここで，
+    \begin{equation}
+        (z, m) = 1 \land (z, m) = 1 \Leftrightarrow (x, m) = 1 \land (y, m) = 1
+    \end{equation}
+    が成り立つ．
+\end{proposition}
+\begin{proof}
+    左が成り立つと仮定する．定理の仮定より，$x \in S$がただ一つ存在して$z \equiv x \pmod m$となるから，ある$k \in \mathbb{Z}$が存在して$z - x = km$となる．ここで，$\gcd(x, m) > 1$と仮定すると，ある$m$の素因数$p$が存在して$p|x$であるから，ある$l \in \mathbb{Z}$が存在して$x = lp$となる．従って$z = lp + km = p(l + km/p)$となり，$p|z$となるがこれは$(z, m) = 1$に矛盾．$y$は$x$と同様である．
+
+    右が成り立つと仮定する．定理の仮定より，ある$z \in U$がただ一つ存在して$z \equiv x \pmod m$となるから，ある$k \in \mathbb{Z}$が存在して$z - x = km$となる．ここで，$\gcd(z, m) > 1$と仮定すると，ある$m$の素因数$p$が存在して$p|z$であるから，ある$l \in \mathbb{Z}$が存在して$z = lp$となる．従って$z = lp + km = p(l + km/p)$となり，$p|x$となるがこれは$(x, m) = 1$に矛盾．$y$は$x$と同様である．
+\end{proof}
+
+\subsection{Eulerの定理とFermatの定理}
+
+\end{document}
