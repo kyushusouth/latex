@@ -282,5 +282,152 @@
 
 これより、比率の差の検定のために算出されたサンプルサイズを確保すれば、カイ二乗検定も有意水準$\alpha$で検出力$1 - \beta$を持った検定となることがわかる。
 
+\section{有限母集団からの非復元抽出}
+大きさ$N$の有限母集団を考え、各個体の特性値を$a_{1}, \ldots, a_{N}$とする。また、$X_{i}, i = 1, \ldots, n$を標本として抽出された観測値とする。非復元無作為抽出とは、任意の互いに異なる$i_{1}, \ldots, i_{n}$について
+\begin{equation}
+    P(X_{1} = a_{i_{1}}, \ldots, X_{n} = a_{i_{n}}) = \frac{1}{N(N - 1) \cdots (N - n + 1)}
+\end{equation}
+となるような標本抽出の方法である。
+
+また、無作為非復元抽出では上記のように$X_{1}, \ldots, X_{n}$を1個ずつ順に抜き出すと考えず、n個の個体を一度に抜き出すと考えることもでき、
+\begin{equation}
+    P(\{X_{1}, \ldots, X_{n}\} = \{a_{i_{1}}, \ldots, a_{i_{n}}\}) = 1 / \binom{N}{n}
+\end{equation}
+となる。
+
+ここで、このように一度に取り出した標本から、あらためて1個ずつ無作為に抜き出せば、母集団から1個ずつ順に抽出した時と同じ状況となる。特にi番目の観測値$X_{i}$の周辺分布は$X_{1}$の周辺分布と同じであり、$(X_{i}, X_{j})$の2次元の同時分布は$(X_{1}, X_{2})$の同時分布と同じである。これらを示す。
+
+まず、任意の$k \in \{i_{s}\}_{s = 1}^{n}$に対し、$X_{1} = a_{k}$となる確率は
+\begin{align}
+    P(X_{1} = a_{k})
+     & = \frac{{}_{N - 1} P_{n - 1}}{{}_{N} P_{n}}             \\
+     & = \frac{(N - 1)! / ((N - 1) - (n - 1))!}{N! / (N - n)!} \\
+     & = \frac{(N - 1)! / (N - n)!}{N! / (N - n)!}             \\
+     & = \frac{(N - 1)!}{N!}                                   \\
+     & = \frac{1}{N}
+\end{align}
+となるが、これは任意の$i = 1, \ldots, n$についても同様だから、$X_{i}$の周辺分布は$X_{1}$の周辺分布と同じである。
+
+次に、任意の$k, l \in \{i_{s}\}_{s = 1}^{n}\ (k \neq l)$に対し、$X_{1} = a_{k}, X_{2} = a_{l}$となる確率は
+\begin{align}
+    P(X_{1} = a_{k}, X_{2} = a_{l})
+     & = \frac{{}_{N - 2} P_{n - 2}}{{}_{N} P_{n}}             \\
+     & = \frac{(N - 2)! / ((N - 2) - (n - 2))!}{N! / (N - n)!} \\
+     & = \frac{(N - 2)! / (N - n)!}{N! / (N - n)!}             \\
+     & = \frac{(N - 2)!}{N!}                                   \\
+     & = \frac{1}{N(N - 1)}
+\end{align}
+となるが、これは任意の$i, j \in \{1, \ldots, n\}\ (i \neq j)$についても同様だから、$X_{i}, X_{j}$の同時分布は$X_{1}, X_{2}$の同時分布と同じである。
+
+ここで、有限母集団の母平均$\mu$と母分散$\sigma^{2}$を次のように定義する。
+\begin{gather}
+    \mu = \frac{1}{N} \sum_{i = 1}^{N} a_{i} \\
+    \sigma^{2} = \frac{1}{N} \sum_{i = 1}^{N} (a_{i} - \mu)^{2}
+\end{gather}
+標本平均$\bar{X} = \frac{1}{n} \sum_{i = 1}^{n} X_{i}$の期待値と分散を評価する。まず、期待値は
+\begin{align}
+    E[\bar{X}]
+     & = E\left[\frac{1}{n} \sum_{i = 1}^{n} X_{i}\right] \\
+     & = \frac{1}{n} \sum_{i = 1}^{n} E\left[X_{i}\right] \\
+     & = \frac{1}{n} \cdot n\mu                           \\
+     & = \mu
+\end{align}
+となる。次に分散は、
+\begin{align}
+    \text{Var}[\bar{X}]
+     & = \text{Var}\left[\frac{1}{n} \sum_{i = 1}^{n} X_{i}\right]                                                   \\
+     & = \sum_{i = 1}^{n} \frac{1}{n^{2}} \text{Var}[X_{i}] + 2\sum_{i < j} \frac{1}{n^{2}} \text{Cov}[X_{i}, X_{j}] \\
+     & = \frac{1}{n^{2}} \left(\sum_{i = 1}^{n} \text{Var}[X_{i}] + 2\sum_{i < j} \text{Cov}[X_{i}, X_{j}]\right)    \\
+     & = \frac{1}{n^{2}} \left(\sum_{i = 1}^{n} \text{Var}[X_{i}] + \sum_{i \neq j} \text{Cov}[X_{i}, X_{j}]\right)  \\
+     & = \frac{1}{n^{2}} \left(n\text{Var}[X_{1}] + n(n - 1)\text{Cov}[X_{1}, X_{2}]\right)
+\end{align}
+となる。$X_{i}$と$X_{1}$、$X_{i}, X_{j}$と$X_{1}, X_{2}$の周辺分布が同じことを利用し、分散および共分散をまとめた。
+
+ここで、
+\begin{align}
+    \sum_{i = 1}^{N} (a_{i} - \bar{a})^{2}
+     & = \sum_{i = 1}^{N} (a_{i}^{2} - 2a_{i}\bar{a} + \bar{a}^{2})                      \\
+     & = \sum_{i = 1}^{N} a_{i}^{2} - 2\bar{a} \sum_{i = 1}^{N}a_{i} + N\bar{a}^{2}      \\
+     & = \sum_{i = 1}^{N}a_{i}^{2} - 2\bar{a}N\bar{a} + N\bar{a}^{2}                     \\
+     & = \sum_{i = 1}^{N}a_{i}^{2} - 2N\bar{a}^{2} + N\bar{a}^{2}                        \\
+     & = \sum_{i = 1}^{N}a_{i}^{2} - N\bar{a}^{2}                                        \\
+     & = \sum_{i = 1}^{N}a_{i}^{2} - N\left(\frac{1}{N} \sum_{i = 1}^{N}a_{i}\right)^{2} \\
+     & = \sum_{i = 1}^{N}a_{i}^{2} - \frac{1}{N} \left(\sum_{i = 1}^{N}a_{i}\right)^{2}
+\end{align}
+及び任意の$i \neq j$について$P(X_{1} = a_{i}, X_{2} = a_{j}) = 1 / N(N - 1)$であることに注意すると、$\text{Cov}[X_{1}, X_{2}]$は
+\begin{align}
+    \text{Cov}[X_{1}, X_{2}]
+     & = E[X_{1}X_{2}] - E[X_{1}]E[X_{2}]                                                                                                                               \\
+     & = \sum_{i \neq j}P(X_{1} = a_{i}, X_{2} = a_{j})a_{i}a_{j} - \left(\frac{1}{N}\sum_{i = 1}^{N}a_{i}\right)^{2}                                                   \\
+     & = \frac{1}{N(N - 1)} \sum_{i \neq j}a_{i}a_{j} - \left(\frac{1}{N}\sum_{i = 1}^{N}a_{i}\right)^{2}                                                               \\
+     & = \frac{1}{N(N - 1)}\left(\left(\sum_{i = 1}^{N} a_{i}\right)^{2} - \sum_{i = 1}^{N}a_{i}^{2}\right) - \left(\frac{1}{N}\sum_{i = 1}^{N}a_{i}\right)^{2}         \\
+     & = \frac{1}{N(N - 1)}\left(\sum_{i = 1}^{N}a_{i}\right)^{2} - \frac{1}{N(N - 1)}\sum_{i = 1}^{N}a_{i}^{2} - \frac{1}{N^{2}}\left(\sum_{i = 1}^{N}a_{i}\right)^{2} \\
+     & = \left(\frac{1}{N(N - 1)} - \frac{1}{N^{2}}\right)\left(\sum_{i = 1}^{N}a_{i}\right)^{2} - \frac{1}{N(N - 1)}\sum_{i = 1}^{N}a_{i}^{2}                          \\
+     & = \frac{N - (N - 1)}{N^{2}(N - 1)}\left(\sum_{i = 1}^{N}a_{i}\right)^{2} - \frac{1}{N(N - 1)}\sum_{i = 1}^{N}a_{i}^{2}                                           \\
+     & = \frac{1}{N^{2}(N - 1)}\left(\sum_{i = 1}^{N}a_{i}\right)^{2} - \frac{1}{N(N - 1)}\sum_{i = 1}^{N}a_{i}^{2}                                                     \\
+     & = -\frac{1}{N(N - 1)}\left(\sum_{i= 1}^{N}a_{i}^{2} - \frac{1}{N}\left(\sum_{i = 1}^{N}a_{i}\right)^{2}\right)                                                   \\
+     & = -\frac{1}{N(N - 1)}\sum_{i = 1}^{N}(a_{i} - \bar{a})^{2}                                                                                                       \\
+     & = -\frac{\sigma^{2}}{N - 1}
+\end{align}
+となる。従って$\text{Var}[\bar{X}]$は
+\begin{align}
+    \text{Var}[\bar{X}]
+     & = \frac{1}{n^{2}} \left(n\text{Var}[X_{1}] + n(n - 1)\text{Cov}[X_{1}, X_{2}]\right)        \\
+     & = \frac{1}{n^{2}} \left(n\sigma^{2} + n(n - 1)\left(-\frac{\sigma^{2}}{N - 1}\right)\right) \\
+     & = \frac{\sigma^{2}}{n} - \frac{n - 1}{n(N - 1)}\sigma^{2}                                   \\
+     & = \frac{\sigma^{2}}{n}\left(1 - \frac{n - 1}{N - 1}\right)                                  \\
+     & = \frac{\sigma^{2}}{n} \frac{(N - 1) - (n - 1)}{N - 1}                                      \\
+     & = \frac{\sigma^{2}}{n} \frac{N - n}{N - 1}
+\end{align}
+となる。まとめると、
+\begin{gather}
+    E[\bar{X}] = \mu \\
+    \text{Var}[\bar{X}] = \frac{N - n}{N - 1}\frac{\sigma^{2}}{n}
+\end{gather}
+である。
+
 \section{マンホイットニーのU検定におけるサンプルサイズ}
+$X_{1}, \ldots, X_{m}$は互いに独立で連続な分布関数$F(x)$を持ち、$Y_{1}, \ldots, Y_{n}$は互いに独立で分布関数$F(y - \triangle)$を持つとする。帰無仮説は
+\begin{equation}
+    H_{0}: \triangle = 0
+\end{equation}
+である。また、$Y_{1}, \ldots, Y_{n}, X_{1}, \ldots, X_{m}$をまとめたものを$Z_{i}, i = 1, \ldots, n + m$と表す。すなわち
+\begin{equation}
+    Z_{i} = Y_{i}, i = 1, \ldots, n, \quad Z_{i + n} = X_{i}, i = 1, \ldots, m
+\end{equation}
+である。ここで、$Z_{i}, i = 1, \ldots, m + n$を小さい順に並べて1から$m + n$まで順位をつけた時の$Z_{i}$の順位を$R_{i}$とおく。そして検定統計量を
+\begin{equation}
+    W = \sum_{i = 1}^{n} R_{i}
+\end{equation}
+とおく。すなわち$W$は$Y_{1}, \ldots, Y_{n}$の順位の和である。
+
+この時、モデルの仮定より$Y_{i}$の分布は$X_{j} + \triangle$の分布と等しいことを示す。まず、$Y_{i}$の分布関数は$F(y - \triangle)$であるから、定義より$P(Y_{i} \le y) = F(y - \triangle)$である。次に、確率変数$Z = X_{j} + \triangle$について
+\begin{equation}
+    P(Z \le z) = P(X_{j} + \triangle \le z) = P(X_{j} \le z - \triangle) = F(z - \triangle)
+\end{equation}
+となる。ここで、$X_{j}$の分布関数が$F(x)$であることを用いた。これより、$Y_{i}$と$X_{j} + \triangle$は同じ分布関数を持つ、すなわち同じ分布に従うことがわかる。
+
+これより、$\triangle > 0$ならば$Y_{i}$は$X_{j}$よりも大きくなる傾向がある傾向にあると考えられる。$X_{j}$の従う分布関数よりも右による分、$X_{j}$よりも$Y_{i}$のほうが大きめの値を取りやすくなるだろうということである。$W$の定義より、$\triangle > 0$ならば$W$も大きくなる傾向にあると考えらえる。同様に、$\triangle < 0$ならば$W$は小さくなる傾向にあると考えられる。従って検定方式としては、両側検定問題及び片側検定問題に応じて
+\begin{gather}
+    W < c_{1}\ \text{or}\ W > c_{2} \Rightarrow \text{reject} \\
+    W > c_{3} \Rightarrow \text{reject}
+\end{gather}
+のように棄却域を取れば良い。
+
+ここで、$W$の帰無仮説（$\triangle = 0$）のもとでの分布について考える。$W$の期待値と分散を評価する。$a_{i} = i,\ i = 1, \ldots, m + n$とし、これらの$m + n$個の数の書かれたボールの入った壺からn個のボールを無作為非復元抽出した時の値を$S_{1}, \ldots, S_{n}$とする。この時帰無仮説のもとでの$W$の分布は$n\overline{S} = S_{1} + \cdots + S_{n}$の分布と同じである。ここはひとまずイメージで理解する。まず、帰無仮説のもとでは$\triangle = 0$であるから、$X_{1}, \ldots, X_{m}$及び$Y_{1}, \ldots, Y_{n}$はすべて$F(x) (= F(y))$に従う。これより、ある順位を取る確率は、すべての確率変数で等しくなると考えられる。よって、帰無仮説のもとで得られる$R_{1}, \ldots, R_{n}$は、1から$m + n$までの数字の中から無作為にn個非復元抽出で選ばれる整数と同様の状況にあるため、$W$の分布は$n\overline{S}$に等しいと考えられる。ここで、
+\begin{equation}
+    \mu = \bar{a} = \frac{1}{N}\sum_{i = 1}^{N}i = \frac{1}{N} \frac{N(N + 1)}{2} = \frac{N + 1}{2}
+\end{equation}
+である。また、
+\begin{align}
+    \sigma^{2}
+     & = \frac{1}{N}\sum_{i = 1}^{N}(a_{i} - \mu)^{2} \\
+     & = \frac{1}{N}\sum_{i = 1}^{N}(i - \bar{a})^{2} \\
+\end{align}
+について、
+\begin{equation}
+    \sigma^{2} = \frac{1}{N}\sum_{i = 1}^{N}i^{2} - \bar{a}^{2}
+\end{equation}
+となることを示せる？
+
 \end{document}
