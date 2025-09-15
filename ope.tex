@@ -1,0 +1,90 @@
+\documentclass[12pt]{jarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[top=30truemm, bottom=30truemm, left=20truemm, right=20truemm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+\usepackage{bm}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx]{color}
+\usepackage[subrefformat=parens]{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tocloft}
+\usepackage{enumerate}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsthm}
+\usepackage{physics}
+\usepackage{mathrsfs}
+
+\numberwithin{equation}{section}    % 数式番号にセクション番号をつける
+\numberwithin{figure}{section}      % 図番号にセクション
+\numberwithin{table}{section}      % 図番号にセクション
+
+% \renewcommand{\figurename}{Fig.}    % 図 -> Fig.
+% \renewcommand{\tablename}{Table }   % 表 -> Table
+
+\renewcommand{\baselinestretch}{1.1}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+
+\newlength{\figcaptionskip}
+\setlength{\figcaptionskip}{5pt} % 図のキャプション間隔
+\newlength{\tabcaptionskip}
+\setlength{\tabcaptionskip}{-5pt} % 表のキャプション間隔
+\captionsetup[figure]{skip=\figcaptionskip}
+\captionsetup[table]{skip=\tabcaptionskip}
+
+\setlist[enumerate]{topsep=5pt, partopsep=5pt, itemsep=0pt, parsep=0pt}
+\setlength{\topsep}{5pt}
+\setlength{\partopsep}{5pt}
+
+\begin{document}
+Naive推定量は
+\begin{equation}
+    \hat{V}_{\text{Naive}} \coloneqq \sum_{i = 1}^{n}\sum_{k = 1}^{K}\frac{\pi(S_{i}(k)|x_{u_{i}},k)}{\sum_{j = 1}^{n}\sum_{l = 1}^{K}\pi(S_{j}(l)|x_{u_{j}},l)} \cdot C_{i}(k)R_{i}(k)
+\end{equation}
+と定義される。ここで、例えば$\pi(T|x_{u})=1$のように、ユーザーごとに確定的なランキングを出力する推薦モデルを想定すると、Naive推定量は
+\begin{equation}
+    \hat{V}_{\text{Naive}} = \frac{1}{\sum_{i = 1}^{n} \sum_{k = 1}^{K} \delta(T_{i}(k),S_{i}(k))}\sum_{i = 1}^{n}\sum_{k = 1}^{K} \delta(T_{i}(k),S_{i}(k)) \cdot C_{i}(k)R_{i}(k)
+\end{equation}
+と簡略化される。ここで、
+\begin{equation}
+    \delta(T_{i}(k), S_{i}(k)) =
+    \begin{cases}
+        1 & \text{if $T_{i}(k) = S_{i}(k)$} \\
+        0 & \text{otherwise}
+    \end{cases}
+\end{equation}
+である。
+
+上記の導出過程を説明する。まず、確定的なランキングを出力推薦モデル$\pi$について、
+\begin{equation}
+    \pi(S_{i}(k)|x_{u_{i}}, k) =
+    \begin{cases}
+        1 & \text{if $S_{i}(k) = T_{i}(k)$} \\
+        0 & \text{otherwise}
+    \end{cases}
+\end{equation}
+である。よって、$\pi(S_{i}(k)|x_{u_{i}}, k) = \delta(T_{i}(k), S_{i}(k))$が成り立つ。これより、
+\begin{align}
+    \hat{V}_{\text{Naive}}
+     & \coloneqq \sum_{i = 1}^{n}\sum_{k = 1}^{K}\frac{\pi(S_{i}(k)|x_{u_{i}},k)}{\sum_{j = 1}^{n}\sum_{l = 1}^{K}\pi(S_{j}(l)|x_{u_{j}},l)} \cdot C_{i}(k)R_{i}(k) \\
+     & = \sum_{i = 1}^{n}\sum_{k = 1}^{K}\frac{\delta(T_{i}(k), S_{i}(k))}{\sum_{j = 1}^{n}\sum_{l = 1}^{K}\delta(T_{j}(l), S_{j}(l))} \cdot C_{i}(k)R_{i}(k)       \\
+     & =\frac{1}{\sum_{i = 1}^{n} \sum_{k = 1}^{K} \delta(T_{i}(k),S_{i}(k))}\sum_{i = 1}^{n}\sum_{k = 1}^{K} \delta(T_{i}(k),S_{i}(k)) \cdot C_{i}(k)R_{i}(k)
+\end{align}
+となる。
+
+\end{document}
