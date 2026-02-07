@@ -1,0 +1,111 @@
+\documentclass[12pt]{jarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[top=30truemm, bottom=30truemm, left=20truemm, right=20truemm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+\usepackage{bm}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx]{color}
+\usepackage[subrefformat=parens]{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tocloft}
+\usepackage{enumerate}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsthm}
+\usepackage{physics}
+\usepackage{mathrsfs}
+
+\numberwithin{equation}{section}    % 数式番号にセクション番号をつける
+\numberwithin{figure}{section}      % 図番号にセクション
+\numberwithin{table}{section}      % 図番号にセクション
+
+% \renewcommand{\figurename}{Fig.}    % 図 -> Fig.
+% \renewcommand{\tablename}{Table }   % 表 -> Table
+
+\renewcommand{\baselinestretch}{1.1}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+
+\newlength{\figcaptionskip}
+\setlength{\figcaptionskip}{5pt} % 図のキャプション間隔
+\newlength{\tabcaptionskip}
+\setlength{\tabcaptionskip}{-5pt} % 表のキャプション間隔
+\captionsetup[figure]{skip=\figcaptionskip}
+\captionsetup[table]{skip=\tabcaptionskip}
+
+\setlist[enumerate]{topsep=5pt, partopsep=5pt, itemsep=0pt, parsep=0pt}
+\setlength{\topsep}{5pt}
+\setlength{\partopsep}{5pt}
+
+\begin{document}
+\section{ポジションバイアスへの対処}
+\subsection{KPIを設定する}
+本節のKPIは推薦枠内における嗜好度合いの総量である。これは、ユーザーuのアイテムiに対する嗜好度合い$rel(u, i)$が大きなアイテムで推薦枠を埋めたいという考えに基づいている。嗜好度合いの総量を最大化することと、CV数や収益を最大化することは必ずしも一致しないため注意が必要。
+
+\subsection{ポジションバイアスを考慮するためのデータ観測構造のモデル化}
+ポジションバイアスとは、アイテムの表示位置によって生じる嗜好度合いとクリックデータの間の乖離のことを指す。例えば、ユーザーとアイテムの嗜好度合いが低いにも関わらず、最上位に表示され発見しやすいことでクリックされたり、逆にユーザーとアイテムの嗜好度合いが高いにも関わらず、下位に表示され発見されにくいことでクリックされなかったりすることがある。
+この乖離を考慮するために、次のようなデータ観測構造のモデル化を行う。まず、$C(u, i, k) \in \{0, 1\}$により、ユーザー$u$に対してアイテム$i$がポジション$k$で推薦されたときのクリック発生有無を表す。クリックが発生したら$C(u, i, k) = 1$、クリックが発生しなかったら$C(u, i, k) = 0$となる。次に
+
+\section{プラットフォーム全体のCV数最大化を目的とした推薦アルゴリズム}
+推薦アルゴリズムの構築に用いるためのログデータ$\mathcal{D}$を
+\begin{equation}
+    \mathcal{D} = \{(u_{j}, k_{j}, c_{j}, r_{j})\}_{j = 1}^{N}
+\end{equation}
+とする。ここで、$u_{j}$は$j$番目のログデータにおけるユーザー特徴量である。$k_{j}$は
+\begin{equation}
+    k_{j} = (K(u_{j}, i))_{i = 1}^{M}
+\end{equation}
+と表され、$K(u_{j}, i) \in \{0, 1, \ldots, L\}$はユーザー$u_{j}$に対するアイテム$i$の推薦位置を表す。$M$は総アイテム数、$L$は推薦可能なアイテム数であり、$K(u_{j}, i) = 0$はユーザー$u_{j}$にアイテム$i$を推薦しないことを意味する。$c_{j}$は
+\begin{equation}
+    c_{j} = (C(u_{j}, i, K(u_{j}, i)))_{i = 1}^{M}
+\end{equation}
+と表され、$C(u_{j}, i, K(u_{j}, i)) \in \{0, 1\}$はユーザー$u_{j}$に対してアイテム$i$を$K(u_{j}, i)$で推薦した際のクリック有無を表す。$r_{j}$は
+\begin{equation}
+    r_{j} = (R(u_{j}, i))_{i = 1}^{M}
+\end{equation}
+と表され、$R(u_{j}, i) \in \{0, 1\}$はユーザー$u_{j}$のアイテム$i$に対するCV有無を表す。クリック有無は推薦位置に依存することを仮定したが、CV有無はクリック後のアイテム詳細ページ以降で決まると考え、推薦位置に依存しないと仮定した。
+
+ここで、ログデータの各レコードは独立な確率変数であり、それらが従う分布を
+\begin{equation}
+    p(u, k, c, r) = p(u)p(k|u)p(c|u, k)p(r|u, k, c)
+\end{equation}
+と表す。$p(u)$はユーザー特徴量の分布、$p(k|u)$はユーザー特徴量に基づく推薦位置の分布、$p(c|u, k)$はユーザー特徴量と推薦位置に基づくクリック有無の分布、$p(r|u, k, c)$はユーザー特徴量、推薦位置、クリック有無に基づくCV有無の分布を表す。特に、$p(k|u)$はログデータ収集期間に稼働していた推薦ロジックを表している。これらを用いると、ログデータ$\mathcal{D}$の従う確率分布は
+\begin{equation}
+    p(\mathcal{D}) = \prod_{j = 1}^{N} p(u_{j})p(k_{j}|u_{j})p(c_{j}|u_{j}, k_{j})p(r_{j}|u_{j}, k_{j}, c_{j})
+\end{equation}
+と表される。
+
+ここで、次のような関数を定義する。
+\begin{align}
+    e(u, i, k)                  & = P(K(u, i) = k)                                             \\
+    \text{CTR}(u, i, k)         & = \mathbb{E}[C(u, i, k)] = P(C(u, i, k) = 1)                 \\
+    \text{CTR}(u, i, 0)         & = P(C(u, i, 0) = 1) = 0                                      \\
+    \mu^{(1)}_{\text{c}}(u, i)  & = \mathbb{E}[R(u, i)|K(u, i) > 0,C(u, i, \cdot) = 1]         \\
+                                & = P(R(u, i)=1|K(u, i) > 0 \land C(u, i, \cdot) = 1)          \\
+    \mu^{(1)}_{\text{nc}}(u, i) & = \mathbb{E}[R(u, i)|K(u, i) > 0,C(u, i, \cdot) = 0]         \\
+                                & = P(R(u, i)=1|K(u, i) > 0 \land C(u, i, \cdot) = 0)          \\
+    \mu^{(0)}(u, i)             & = \mathbb{E}[R(u, i)|K(u, i) = 0] = P(R(u, i)=1|K(u, i) = 0)
+\end{align}
+$e(u, i, k)$はユーザー$u$に対するアイテム$i$の推薦位置が$k$である確率を表す。$\text{CTR}(u, i, k)$はユーザー$u$に対するアイテム$i$を推薦位置$k$で推薦した際のクリック率を表す。特に、推薦しない場合($k = 0$)のクリック率は0とする。$\mu^{(1)}_{\text{c}}(u, i)$はユーザー$u$にアイテム$i$を推薦し、クリックされた場合のCV確率を表す。一方、$\mu^{(1)}_{\text{nc}}(u, i)$はユーザー$u$にアイテム$i$を推薦し、クリックされなかった場合のCV確率を表す。推薦枠でアイテムを表示することでアイテムが認識され、その後別の経路から同じアイテムが気になってCVするといったシナリオを想定している。$\mu^{(0)}(u, i)$はユーザー$u$に対してアイテム$i$を推薦しなかった場合のCV確率を表す。アイテムを推薦しなかった場合のCV確率は、例えばプロダクト内の検索画面など別の経路からのCVが発生する確率を表している。
+
+これらを用いて、プロダクト全体におけるCV数を最大化するための推薦ロジックを考える。プロダクト全体におけるCV数の期待値は、
+\begin{align}
+    \mathbb{E}\left[\sum_{j = 1}^{N} \sum_{i = 1}^{M} R(u_{j}, i)\right]
+     & = \sum_{j = 1}^{N} \sum_{i = 1}^{M} \mathbb{E}[R(u_{j}, i)]
+\end{align}
+
+\end{document}

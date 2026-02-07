@@ -24,6 +24,7 @@
 \usepackage{amsthm}
 \usepackage{physics}
 \usepackage{mathrsfs}
+\usepackage{bbm}
 
 \numberwithin{equation}{section}    % 数式番号にセクション番号をつける
 \numberwithin{figure}{section}      % 図番号にセクション
@@ -429,5 +430,24 @@ $X_{1}, \ldots, X_{m}$は互いに独立で連続な分布関数$F(x)$を持ち�
     \sigma^{2} = \frac{1}{N}\sum_{i = 1}^{N}i^{2} - \bar{a}^{2}
 \end{equation}
 となることを示せる？
+
+\section{WMW}
+\begin{align}
+    \hat{F}_{2} & = \frac{1}{2}(\hat{F}_{2}^{-} + \hat{F}_{2}^{+})                                                                                                            \\
+                & = \frac{1}{2}\left(\frac{1}{n_{2}}\sum_{j = 1}^{n_{2}}\mathbbm{1}_{\{X_{2j}<x\}} + \frac{1}{n_{2}}\sum_{j = 1}^{n_{2}}\mathbbm{1}_{\{X_{2j} \le x\}}\right)
+\end{align}
+である。ここで、$X_{2j}\ (j = 1, \ldots, n_{2})$を単調増加数列に並び替える。$x = X_{21}$のとき
+\begin{equation}
+    \hat{F}_{2} = \frac{1}{2n_{2}}
+\end{equation}
+$X_{21} < x < X_{22}$のとき
+\begin{equation}
+    \hat{F}_{2} = \frac{2}{2n_{2}}
+\end{equation}
+$x = X_{22}$のとき
+\begin{equation}
+    \hat{F}_{2} = \frac{3}{2n_{2}}
+\end{equation}
+ようになる。ここから$\hat{p} = \int \hat{F}_{1}d\hat{F}_{2}$の計算に繋げられるか。そもそも単調増加数列に並び替えてよいのか。
 
 \end{document}

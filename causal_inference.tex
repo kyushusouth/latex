@@ -1,0 +1,125 @@
+\documentclass[12pt]{jarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[top=30truemm, bottom=30truemm, left=20truemm, right=20truemm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+\usepackage{bm}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx]{color}
+\usepackage[subrefformat=parens]{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tocloft}
+\usepackage{enumerate}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsthm}
+\usepackage{physics}
+\usepackage{mathrsfs}
+
+\numberwithin{equation}{section}    % 数式番号にセクション番号をつける
+\numberwithin{figure}{section}      % 図番号にセクション
+\numberwithin{table}{section}      % 図番号にセクション
+
+% \renewcommand{\figurename}{Fig.}    % 図 -> Fig.
+% \renewcommand{\tablename}{Table }   % 表 -> Table
+
+\renewcommand{\baselinestretch}{1.1}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+
+\newlength{\figcaptionskip}
+\setlength{\figcaptionskip}{3pt} % 図のキャプション間隔
+\newlength{\tabcaptionskip}
+\setlength{\tabcaptionskip}{3pt} % 表のキャプション間隔
+\captionsetup[figure]{skip=\figcaptionskip}
+\captionsetup[table]{skip=\tabcaptionskip}
+
+\setlist[enumerate]{topsep=5pt, partopsep=5pt, itemsep=0pt, parsep=0pt}
+\setlength{\topsep}{5pt}
+\setlength{\partopsep}{5pt}
+
+\begin{document}
+\section{ECサイトにおける割引の効果検証}
+ここでは、ECサイトにおけるポイント割引をテーマとして、差分の差分法（Difference in Difference; DID）を用いた分析を検討する。
+
+ECサイトでは、ユーザーに提示する商品を提供してくれる、店舗からお金をいただく構造となっている。そのため、売上を伸ばすためには、より多くのお店にサービスを利用してもらう必要がある。しかし、ECサイトでは店舗のチャーンが課題の一つとなっている。チャーンとは、店舗がECサイトへの商品掲載をやめてしまうことであり、売上が減少する、ユーザーが閲覧できる商品の数が減ってしまうといった観点から、ECサイトの発展を妨げるものだと考えられる。月毎のチャーン率は、前月の全店舗数でチャーンした店舗数を割った値、すなわちその月にチャーンした店舗の割合で定義しており、現在2\%程度である。このチャーン率を低下させることが目標である。
+
+チャーン率について分析した結果、チャーン率が高い方が商品が購入された回数が少ないことがわかった。この関係に基づき、特に商品購入回数が少ない店舗の商品について、商品購入回数を増やすための施策を打つことで、店舗のチャーンを抑止できそうだと仮説を立てた。この仮説をもとに、チャーン率低下を狙った施策の一つとして、割引キャンペーンを実施している。これは、比較的購入回数が少ない商品に対して期間限定の割引を行うことで、ユーザーの購入を促す施策である。また、この施策の目標は割引による一過性の購入回数増加ではなく、割引キャンペーンによってユーザーに閲覧されたり購入されたりする機会を増やし、割引に依存することなく購入される商品を増やすことである。割引はECサイト運営者のコストになるため、割引がなければ購入されない状態に陥ってしまうと、売上増加は期待できるがコスト増加も避けられない。そのため、割引はあくまでユーザーと商品の接点を増やすきっかけづくりに重きをおいている。
+
+割引キャンペーンによるチャーン抑止の効果を検証するため、商品購入回数が比較的少ない店舗ををCG（Control Group）とTG（Treatment Group）に50\%ずつ振り分けて、1年間ABテストを継続してきた。具体的に、ABテストを行なった期間は2024年10月1日から2025年9月30日までの1年間とする。割引キャンペーンは、一回あたり一週間であり、月に二回行った。ここで、割引キャンペーン自体の仕様の変更が2025年3月に生じている。
+
+ここでは、割引キャンペーンによってチャーン抑止を行うことができたのか評価したい。特に、チャーン抑止するためには「割引に依存しない商品購入回数の増加」が有効だという仮説があったから、まずは割引によって割引を利用しない商品購入回数を増やすことができたのか、効果検証する必要があると考えている。私の考えた効果検証は、次の通りである。まず、2025年3月から2025年5月で、割引を用いた購入が初めてあった月を店舗ごとに特定し、それを介入が開始された月としてグループ分けする。次に、各グループごとに介入が開始された月の前後3ヶ月間それぞれで店舗あたり商品購入数を計算する。結果を表\ref{tab:tg},表\ref{tab:cg}に示す。カラムの意味は以下の通りである。
+\begin{itemize}
+    \item $t_{\text{start}}$: 介入が開始された月
+    \item n: 店舗数
+    \item $\text{cv}_{b}$: 介入開始前3ヶ月間の商品購入回数
+    \item $\text{cv}_{a}$: 介入開始後3ヶ月間の商品購入回数
+    \item $y_{b}$: 店舗あたり介入開始前3ヶ月間の商品購入回数
+    \item $y_{a}$: 店舗あたり介入開始後3ヶ月間の商品購入回数
+\end{itemize}
+ここで、以下のように定式化して考える。
+\begin{align}
+    y_{b, \text{t}} & = \text{Time}_{b} + \text{Group}_{\text{t}}        \\
+    y_{a, \text{t}} & = \text{Time}_{a} + \text{Group}_{\text{t}} + \tau \\
+    y_{b, \text{c}} & = \text{Time}_{b} + \text{Group}_{\text{c}}        \\
+    y_{a, \text{c}} & = \text{Time}_{a} + \text{Group}_{\text{c}}
+\end{align}
+変数の意味は以下の通りである。
+\begin{itemize}
+    \item $y_{b, \text{t}}$: TGの店舗あたり介入開始前3ヶ月間の商品購入回数
+    \item $y_{a, \text{t}}$: TGの店舗あたり介入開始後3ヶ月間の商品購入回数
+    \item $y_{b, \text{c}}$: CGの店舗あたり介入開始前3ヶ月間の商品購入回数
+    \item $y_{a, \text{c}}$: CGの店舗あたり介入開始後3ヶ月間の商品購入回数
+    \item $\text{Time}_{b}, \text{Time}_{a}$: CGかTGかによらない時間による効果
+    \item $\text{Group}_{\text{t}}, \text{Group}_{\text{c}}$: 時間によらないグループによる効果
+\end{itemize}
+これを元に、割引の効果$\tau$を
+\begin{equation}
+    \tau = (y_{a, \text{t}} - y_{b, \text{t}}) - (y_{a, \text{c}} - y_{b, \text{c}})
+\end{equation}
+で評価できるだろうか。特に、もともと2024年10月から2025年2月まで割引による影響を受けているのが気になっている。
+
+\begin{table}[tb]
+    \centering
+    \begin{tabular}{cccccc}
+        \hline
+        $t_{\text{start}}$ & n    & $\text{cv}_{b}$ & $\text{cv}_{a}$ & $y_{b}$ & $y_{a}$ \\
+        \hline
+        20250301           & 1000 & 200             & 250             & 0.2     & 0.25    \\
+        20250401           & 500  & 90              & 110             & 0.18    & 0.22    \\
+        20250501           & 800  & 150             & 200             & 0.1875  & 0.25    \\
+        \hline
+    \end{tabular}
+    \caption{TG指標}
+    \label{tab:tg}
+\end{table}
+
+\begin{table}[tb]
+    \centering
+    \begin{tabular}{cccccc}
+        \hline
+        $t_{\text{start}}$ & n    & $\text{cv}_{b}$ & $\text{cv}_{a}$ & $y_{b}$ & $y_{a}$ \\
+        \hline
+        20250301           & 5000 & 1800            & 1900            & 0.36    & 0.38    \\
+        20250401           & 5000 & 1700            & 1800            & 0.34    & 0.36    \\
+        20250501           & 5000 & 1900            & 1900            & 0.38    & 0.38    \\
+        \hline
+    \end{tabular}
+    \caption{CG指標}
+    \label{tab:cg}
+\end{table}
+
+\end{document}

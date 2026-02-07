@@ -52,9 +52,96 @@
 \setlength{\partopsep}{5pt}
 
 \begin{document}
-Naive推定量は
+\section{ランキングにおけるオフ方策評価}
+\subsection{KPIを設定する}
+ここでは、推薦枠内で発生する総CV数を主なKPIとして設定する。将来的には、推薦枠以外の流入経路も含めたサービス全体で発生する総CV数をKPIとして設定する拡張も視野に入れているが、まずは推薦枠内に限定する。
+
+\subsection{データの観測構造をモデル化する}
+推薦モデルの学習および評価には、通常サービス上で蓄積されたログデータが利用される。このログデータを有効活用するための準備として、データがdのような過程を経て観測されているのかをモデル化する。本稿では、対象となる推薦枠においてCVが発生するまでの一連の流れを以下のように整理した。
+\begin{enumerate}
+    \item ユーザーがサービスに訪問する。
+    \item 訪問ユーザーに対して、推薦枠内に複数のアイテムがランキング形式で表示される。
+    \item ユーザーの興味・関心に応じて、推薦枠内のいずれかのアイテムがクリックされる（クリックが発生しないケースもある）。
+    \item クリックされたアイテムについて、アイテム詳細ページに遷移した後、ユーザーの意思決定に基づきCVが発生するか決まる（CVが発生しないケースもある）。
+\end{enumerate}
+この流れを踏まえた上で、データの観測構造を表現するための記号を次のように定義する。
+\begin{itemize}
+    \item $U$：ユーザー集合。$u \in U$はユーザーidを表す。
+    \item $x_{u}$：ユーザー$u$の特徴量ベクトル。
+    \item $u \sim p(u)$：ユーザー訪問に対する確率分布。
+    \item $I$：アイテム集合。$s \in I$はアイテムidを表す。
+    \item $e_{s}$：アイテム$s$の特徴量ベクトル。
+    \item $S$：アイテムのランキング。$S(k)$はランキング$k$位のアイテムを表す。
+    \item $S \sim \pi(\cdot|x)$：アイテムランキングの従う確率分布（推薦モデル）。
+    \item $C$：クリック発生有無ベクトル。$C(k) = 1$は、ランキング$k$位のアイテムがクリックされたことを表し、$C(k) = 0$はクリックされなかったことを表す。
+    \item $C \sim p(\cdot|x, S)$：クリック発生有無ベクトルが従う確率分布。
+    \item $R$：潜在CV発生有無ベクトル。$R(k) = 1$は、ランキング$k$位のアイテムがクリックされたらCVが発生することを表し、$R(k) = 0$はランキング$k$位のアイテムがクリックされてもCVが発生しないことを表す。
+    \item $R \sim p(\cdot|x,S,C)$：潜在CV発生有無ベクトルが従う確率分布。
+\end{itemize}
+ここで、直接観測できるCVはクリックされたアイテムのみであり、これはクリックと潜在CVの積$C \times R$で表される。本稿では観測CVと呼ぶ。これらを用いると、実際に活用可能なログデータは
 \begin{equation}
-    \hat{V}_{\text{Naive}} \coloneqq \sum_{i = 1}^{n}\sum_{k = 1}^{K}\frac{\pi(S_{i}(k)|x_{u_{i}},k)}{\sum_{j = 1}^{n}\sum_{l = 1}^{K}\pi(S_{j}(l)|x_{u_{j}},l)} \cdot C_{i}(k)R_{i}(k)
+    D = \{(u_{i}, S_{i}, C_{i}, C_{i}R_{i})\}_{i = 1}^{n}
+\end{equation}
+さらに、これらのデータが生成された背景として、データ収集時に稼働していた推薦モデル（現行推薦モデル）を$\pi_{0}$とすると、ログデータの生成過程は
+\begin{equation}
+    p(D) = \prod_{i = 1}^{n}p(u_{i}, S_{i}, C_{i}, R_{i}) = \prod_{i = 1}^{n}p(u_{i})\pi_{0}(S_{i}|x_{u_{i}})p(C_{i},R_{i}|x_{u_{i}},S_{i})
+\end{equation}
+と表される。
+
+\subsection{解くべき問題を特定する}
+本稿でとくべき問題は、現行推薦モデル$\pi_{0}$とは異なる推薦モデル$\pi$を評価することである。具体的には、推薦モデル$\pi$の価値$V(\pi)$を、ログデータ$D$のみを用いて推定することである。ここで、推薦モデル$\pi$の価値は、推薦枠内で発生する総CV数の期待値として定義される。すなわち
+\begin{equation}
+    V(\pi) \coloneqq \mathbb{E}_{p(D_{\text{new}})}\left[\sum_{k = 1}^{K}C(k)R(k)\right] = \mathbb{E}_{p(u)\pi(S|x_{u})p(C,R|x_{u},S)}\left[\sum_{k = 1}^{K}C(k)R(k)\right]
+\end{equation}
+である。ここで、$D_{\text{new}} = (u, S, C, C \times R)$は、推薦モデル$\pi$を用いて新たに生成されるデータを表す。
+
+\subsection{観測データのみを用いて問題を解く方法を考える}
+本節では、推薦モデル$\pi$の価値$V(\pi)$を、ログデータ$D$のみを用いて推定する方法を考える。ここでは、DM推定量、Naive推定量、Naive-DR推定量を定義し、各推定量のバイアスとバリアンスを導出することを通して、各推定量の性質を整理する。
+
+\subsubsection{DM推定量}
+DM推定量は、
+\begin{equation}
+    \hat{V}_{\text{DM}}(\pi;D) \coloneqq \frac{1}{n}\sum_{i = 1}^{n}\sum_{k = 1}^{K}\mathbb{E}_{\pi(S|x_{u_{i}})}[\hat{q}(x_{u_{i}}, e_{S(k)})]
+\end{equation}
+と定義される。ここで、$\hat{q}(x_{u},e_{s})$は、ユーザー$u$に対してアイテム$s$を推薦した際の観測CVの発生確率である。$\hat{q}(x_{u},e_{s})$は、ログデータ$D$を用いて予測モデルを学習することで得られる。
+
+DM推定量のバイアスとバリアンスは以下の通りである。
+\begin{gather}
+    \text{Bias}[\hat{V}_{\text{DM}}(\pi;D)] = \mathbb{E}_{p(u)\pi(S|x_{u})}\left[\sum_{k = 1}^{K}\left(\hat{q}(x_{u},e_{S(K)}) - \mathbb{E}_{p(C,R|x_{u},S)}[C(K)R(K)]\right)\right] \\
+    \text{Var}[\hat{V}_{\text{DM}}(\pi;D)] = \frac{1}{n}V_{p(u)}\left[\sum_{k = 1}^{K}\mathbb{E}_{\pi(S|x_{u})}(\hat{q}(x_{u},e_{S(k)}))\right]
+\end{gather}
+バイアスは、観測CVの発生確率の予測精度に依存しており、予測精度が高いほどバイアスが小さくなることがわかる。一方、バリアンすは予測値の分散とサンプルサイズ$n$に依存しており、例えばサンプルサイズが大きいほどバリアンスは小さくなることがわかる。
+
+DM推定量のバイアス導出過程を示す。まず、DM推定量の期待値は
+\begin{align}
+    \mathbb{E}_{p(D)}[\hat{V}_{\text{DM}}(\pi;D)]
+     & = \mathbb{E}_{p(u)\pi_{0}(S|x_{u})p(C,R|x_{u},S)}\left[\frac{1}{n}\sum_{i = 1}^{n}\sum_{k = 1}^{K}\mathbb{E}_{\pi(S|x_{u_{i}})}[\hat{q}(x_{u_{i}}, e_{S(k)})]\right] \\
+     & = \frac{1}{n}\sum_{i = 1}^{n}\mathbb{E}_{p(u)}\left[\sum_{k = 1}^{K}\mathbb{E}_{\pi(S|x_{u})}[\hat{q}(x_{u}, e_{S(k)})]\right]                                       \\
+     & = \mathbb{E}_{p(u)}\left[\sum_{k = 1}^{K}\mathbb{E}_{\pi(S|x_{u})}[\hat{q}(x_{u}, e_{S(k)})]\right]
+\end{align}
+である。これより、DM推定量のバイアスは
+\begin{align}
+    \text{Bias}[\hat{V}_{\text{DM}}(\pi;D)]
+     & = \mathbb{E}_{p(D)}[\hat{V}_{\text{DM}}(\pi;D)] - V(\pi)                                                                                                                               \\
+     & = \mathbb{E}_{p(u)}\left[\sum_{k = 1}^{K}\mathbb{E}_{\pi(S|x_{u})}[\hat{q}(x_{u}, e_{S(k)})]\right] - \mathbb{E}_{p(u)\pi(S|x_{u})p(C,R|x_{u},S)}\left[\sum_{k = 1}^{K}C(k)R(k)\right] \\
+     & = \mathbb{E}_{p(u)\pi(S|x_{u})}\left[\sum_{k = 1}^{K}\hat{q}(x_{u},e_{S(K)}) - \mathbb{E}_{p(C, R|x_{u}, S)}\left[\sum_{k = 1}^{K}C(k)R(k)\right]\right]                               \\
+     & = \mathbb{E}_{p(u)\pi(S|x_{u})}\left[\sum_{k = 1}^{K}\left(\hat{q}(x_{u},e_{S(K)}) - \mathbb{E}_{p(C,R|x_{u},S)}[C(K)R(K)]\right)\right]
+\end{align}
+となる。
+
+次に、DM推定量のバリアンスの導出過程を示す。
+\begin{align}
+    \text{Var}[\hat{V}_{\text{DM}}(\pi;D)]
+     & = V_{p(D)}[\hat{V}_{\text{DM}}(\pi;D)]                                                                                                                                 \\
+     & = V_{p(u)\pi_{0}(S|x_{u})p(C,R|x_{u},S)}\left[\frac{1}{n}\sum_{i = 1}^{n}\sum_{k = 1}^{K}\mathbb{E}_{\pi(S|x_{u_{i}})}\left[\hat{q}(x_{u_{i}}, e_{S(k)})\right]\right] \\
+     & = \frac{1}{n^{2}}\sum_{i = 1}^{n}V_{p(u)\pi_{0}(S|x_{u})p(C,R|x_{u},S)}\left[\sum_{k = 1}^{K}\mathbb{E}_{\pi(S|x_{u})}(\hat{q}(x_{u},e_{S(k)}))\right]                 \\
+     & = \frac{1}{n}V_{p(u)}\left[\sum_{k = 1}^{K}\mathbb{E}_{\pi(S|x_{u})}(\hat{q}(x_{u},e_{S(k)}))\right]
+\end{align}
+
+\subsubsection{Naive推定量}
+Naive推定量は、
+\begin{equation}
+    \hat{V}_{\text{Naive}} \coloneqq \frac{1}{\sum_{i = 1}^{n}\sum_{k = 1}^{K}\pi(S_{i}(k)|x_{u_{i}},k)} \sum_{i = 1}^{n}\sum_{k = 1}^{K}\pi(S_{i}(k)|x_{u_{i}},k)C_{i}(k)R_{i}(k)
 \end{equation}
 と定義される。ここで、例えば$\pi(T|x_{u})=1$のように、ユーザーごとに確定的なランキングを出力する推薦モデルを想定すると、Naive推定量は
 \begin{equation}
@@ -68,9 +155,7 @@ Naive推定量は
         0 & \text{otherwise}
     \end{cases}
 \end{equation}
-である。
-
-上記の導出過程を説明する。まず、確定的なランキングを出力推薦モデル$\pi$について、
+である。一方、確定的なランキングを出力する推薦モデルは
 \begin{equation}
     \pi(S_{i}(k)|x_{u_{i}}, k) =
     \begin{cases}
@@ -78,13 +163,13 @@ Naive推定量は
         0 & \text{otherwise}
     \end{cases}
 \end{equation}
-である。よって、$\pi(S_{i}(k)|x_{u_{i}}, k) = \delta(T_{i}(k), S_{i}(k))$が成り立つ。これより、
+となるため、$\pi(S_{i}(k)|x_{u_{i}}, k) = \delta(T_{i}(k), S_{i}(k))$が成り立つ。よって、Naive推定量は上記のように簡略化される。
+
+\subsubsection{Naive-DR推定量}
+Naive-DR推定量は、
 \begin{align}
-    \hat{V}_{\text{Naive}}
-     & \coloneqq \sum_{i = 1}^{n}\sum_{k = 1}^{K}\frac{\pi(S_{i}(k)|x_{u_{i}},k)}{\sum_{j = 1}^{n}\sum_{l = 1}^{K}\pi(S_{j}(l)|x_{u_{j}},l)} \cdot C_{i}(k)R_{i}(k) \\
-     & = \sum_{i = 1}^{n}\sum_{k = 1}^{K}\frac{\delta(T_{i}(k), S_{i}(k))}{\sum_{j = 1}^{n}\sum_{l = 1}^{K}\delta(T_{j}(l), S_{j}(l))} \cdot C_{i}(k)R_{i}(k)       \\
-     & =\frac{1}{\sum_{i = 1}^{n} \sum_{k = 1}^{K} \delta(T_{i}(k),S_{i}(k))}\sum_{i = 1}^{n}\sum_{k = 1}^{K} \delta(T_{i}(k),S_{i}(k)) \cdot C_{i}(k)R_{i}(k)
+     & \hat{V}_{\text{DR}}(\pi;D)                                                                                                                                                                                                                                             \\
+     & \coloneqq \sum_{i = 1}^{n}\sum_{k = 1}^{K} \left(\frac{\pi(S_{i}(k)|x_{u_{i}},k)}{\sum_{j = 1}^{n}\sum_{l = 1}^{K}\pi(S_{j}(l)|x_{u_{j}},l)} (C_{i}(k)R_{i}(k) - \hat{q}(x_{u_{i}},e_{S_{i}(k)})) + \mathbb{E}_{\pi(S|x_{u_{i}})}[\hat{q}(x_{u_{i}}, e_{S(k)})]\right)
 \end{align}
-となる。
 
 \end{document}
